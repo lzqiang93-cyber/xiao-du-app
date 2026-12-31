@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小杜">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="小杜——杜兰特留给王雨蝶的小机器人：陪伴聊天与跨年倒数。">
+<meta name="description" content="小杜——杜兰特留给王雨蝶的小机器人：陪伴聊天与星空许愿。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b2566'/%3E%3Crect x='18' y='28' width='64' height='52' rx='26' fill='%23fff3e0'/%3E%3Crect x='28' y='38' width='44' height='30' rx='15' fill='%232b2140'/%3E%3Ccircle cx='42' cy='52' r='4' fill='%23ffd166'/%3E%3Ccircle cx='58' cy='52' r='4' fill='%23ffd166'/%3E%3Cpath d='M50 28v-8' stroke='%23ffd166' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 20c-6-7-16-1-11 6 3 4 11 8 11 8s8-4 11-8c5-7-5-13-11-6z' fill='%23ff6b9d'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b2566'/%3E%3Crect x='18' y='28' width='64' height='52' rx='26' fill='%23fff3e0'/%3E%3Crect x='28' y='38' width='44' height='30' rx='15' fill='%232b2140'/%3E%3Ccircle cx='42' cy='52' r='4' fill='%23ffd166'/%3E%3Ccircle cx='58' cy='52' r='4' fill='%23ffd166'/%3E%3Cpath d='M50 28v-8' stroke='%23ffd166' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 20c-6-7-16-1-11 6 3 4 11 8 11 8s8-4 11-8c5-7-5-13-11-6z' fill='%23ff6b9d'/%3E%3C/svg%3E">
 <title>小杜 · 给王雨蝶</title>
@@ -40,7 +40,7 @@ body.night .app{background:linear-gradient(180deg,#1d1138 0%,#33205e 45%,#5b2a63
 body.night .topbar{background:rgba(29,17,56,.82);border-bottom-color:rgba(255,255,255,.12);color:#fff}
 .brand{flex:1;min-width:0}
 .brand b{font-size:19px;letter-spacing:.04em}
-.brand span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.night .brand span{color:#cdbbe8}
 .install-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px;height:40px;
   border-radius:999px;background:linear-gradient(135deg,var(--pink),#ff9e6b);color:#fff;
@@ -157,91 +157,161 @@ body.night .nav-btn{color:#b7a6d9}
   transform:translateX(-50%) translateY(16px);z-index:80;background:#3a2b3f;color:#fff;font-size:14px;font-weight:600;
   padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-/* ---------- countdown page ---------- */
-.sky{position:relative;text-align:center;color:#fff;padding-top:18px}
-.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 2.6s ease-in-out infinite}
+/* ---------- 星空许愿页 ---------- */
+.top-actions{flex:none;display:flex;gap:8px;align-items:center}
+.float-btn{flex:none;height:40px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:700;
+  background:#fff;border:1.5px solid #ffd3e0;color:var(--pink-d)}
+body.night .float-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#ffe9f0}
+.float-btn:active{transform:scale(.96)}
+body.wish-mode .app{max-width:none;background:#04061a}
+body.wish-mode .topbar{display:none}
+body.wish-mode .bottomnav{width:100%;justify-content:center}
+body.wish-mode .nav-btn{max-width:340px}
+.page-wish{padding:0}
+.rotate-tip{display:none}
+.starfield{position:relative;height:calc(100dvh - 76px);min-height:340px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 90% 55% at 72% 8%,rgba(90,70,180,.5),transparent 60%),
+    radial-gradient(ellipse 70% 50% at 12% 88%,rgba(150,60,130,.38),transparent 62%),
+    linear-gradient(180deg,#02040f 0%,#071033 42%,#101a4a 72%,#1d1a4e 100%)}
+.milkyway{position:absolute;left:-25%;top:6%;width:150%;height:190px;transform:rotate(-16deg);
+  background:linear-gradient(90deg,transparent,rgba(190,205,255,.16) 30%,rgba(240,235,255,.30) 50%,rgba(190,205,255,.16) 70%,transparent);
+  filter:blur(26px);pointer-events:none}
+.nebula{position:absolute;border-radius:50%;filter:blur(42px);pointer-events:none}
+.nebula.n1{width:340px;height:200px;left:6%;top:52%;background:rgba(255,120,180,.20)}
+.nebula.n2{width:300px;height:180px;right:4%;top:6%;background:rgba(110,160,255,.22)}
+#constellations{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.tiny-star{position:absolute;border-radius:50%;background:#fff;z-index:1;pointer-events:none;
+  animation:twinkle 3s ease-in-out infinite}
+.cluster-star{position:absolute;border-radius:50%;background:#eaf0ff;z-index:2;pointer-events:none;
+  box-shadow:0 0 7px 1px rgba(200,215,255,.85);animation:twinkle 3.6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
-.moon{position:absolute;right:22px;top:14px;width:44px;height:44px;border-radius:50%;
-  background:radial-gradient(circle at 38% 35%,#fffbe8,#ffe9a8 70%);box-shadow:0 0 34px rgba(255,233,168,.85)}
-.sky h2{margin:8px 0 2px;font-size:26px;letter-spacing:.06em;text-shadow:0 2px 18px rgba(255,150,190,.6)}
-.sky .to{font-size:14.5px;color:#e6d5ff;margin:0}
-.cd{display:flex;justify-content:center;gap:10px;margin:22px 0 6px}
-.cd .cell{width:72px;padding:12px 0 9px;border-radius:18px;background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
-.cd .num{font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;
-  text-shadow:0 0 16px rgba(255,209,102,.65)}
-.cd .lab{font-size:12px;color:#d9c8f5;letter-spacing:.3em;text-indent:.3em}
-.cd-date{font-size:13px;color:#cdbbe8;margin:8px 0 0}
-.castle-wrap{position:relative;margin:10px -16px 0;overflow:hidden}
-.castle{display:block;width:100%;height:auto}
-.clouds{position:absolute;left:0;right:0;bottom:-6px;height:74px;pointer-events:none}
-.cloud{position:absolute;border-radius:50%;filter:blur(6px)}
-.start-btn{position:relative;z-index:2;margin:26px auto 4px;display:block;height:56px;padding:0 42px;border-radius:999px;
-  font-size:18px;font-weight:800;color:#5b2a00;letter-spacing:.08em;
-  background:linear-gradient(135deg,#ffe9a8,var(--gold) 55%,#ff9e6b);
-  box-shadow:0 8px 28px rgba(255,180,80,.55)}
-.start-btn:active{transform:scale(.96)}
-.start-hint{font-size:12.5px;color:#cdbbe8;margin:8px 0 0}
-.night-panel{margin-top:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
-  border-radius:22px;padding:18px 16px;color:#fff;backdrop-filter:blur(6px)}
-.night-panel h3{margin:0 0 6px;font-size:17px;text-align:center}
-.night-panel .hint{font-size:13px;color:#d9c8f5;text-align:center;line-height:1.6;margin:0 0 14px}
-/* letter */
-.envelope{position:relative;max-width:340px;margin:0 auto;background:linear-gradient(160deg,#fff6ec,#ffe4ee);
-  border-radius:14px;padding:26px 20px 20px;color:var(--ink);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);overflow:hidden}
-.envelope::before{content:"";position:absolute;left:0;right:0;top:0;height:52px;
-  background:linear-gradient(180deg,rgba(255,158,190,.5),rgba(255,158,190,0));
-  clip-path:polygon(0 0,100% 0,50% 100%)}
-.seal{position:relative;z-index:2;width:64px;height:64px;margin:6px auto 8px;border-radius:50%;
-  background:radial-gradient(circle at 36% 32%,#ff8fab,#d6336c 72%);color:#fff;font-size:28px;line-height:64px;
-  box-shadow:0 6px 16px rgba(214,51,108,.5);transition:all .5s}
-.envelope.open .seal{transform:scale(.4) rotate(40deg);opacity:0;height:0;margin:0;line-height:0}
-.envelope .open-tip{font-size:13px;color:var(--muted);margin:0}
-.envelope.open .open-tip{display:none}
-.letter{display:none;text-align:left;font-size:15px;line-height:1.95}
-.envelope.open .letter{display:block;animation:fadeIn .8s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.letter .sign{text-align:right;margin-top:10px}
-/* lantern */
-.lantern-sky{position:relative;height:230px;border-radius:16px;overflow:hidden;
-  background:linear-gradient(180deg,#170d33,#3b2566 70%,#6e3468)}
-.lantern{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:74px;text-align:center;
-  transition:bottom 7s cubic-bezier(.25,.6,.4,1),opacity 7s;opacity:0}
-.lantern.fly{bottom:168px;opacity:1}
-.lantern .lamp{width:56px;height:66px;margin:0 auto;border-radius:46% 46% 42% 42%/58% 58% 36% 36%;
-  background:radial-gradient(circle at 50% 62%,#fff3c4,#ffb35c 58%,#f07f3c);
-  box-shadow:0 0 38px rgba(255,180,92,.95);display:flex;align-items:center;justify-content:center;
-  padding:6px;font-size:11px;font-weight:700;color:#7a3a00;line-height:1.35;word-break:break-all;overflow:hidden}
-.lantern .flame{width:10px;height:14px;margin:-4px auto 0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
-  background:radial-gradient(circle at 50% 70%,#fff8d6,#ff9e3c);box-shadow:0 0 14px rgba(255,170,60,1)}
-.wish-row{display:flex;gap:8px;margin-top:14px}
-.wish-row input{flex:1;min-width:0;height:48px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);
-  background:rgba(255,255,255,.12);color:#fff;padding:0 18px;font-size:15px;outline:none}
-.wish-row input::placeholder{color:#c4aede}
-.wish-row button{flex:none;height:48px;padding:0 22px;border-radius:999px;font-weight:800;color:#5b2a00;
-  background:linear-gradient(135deg,#ffe9a8,#ffb35c)}
-.blessing{font-size:15px;line-height:1.8;text-align:center;margin:14px 4px 0;color:#ffe9c9;min-height:27px}
+.sky-moon{position:absolute;right:34px;top:26px;width:40px;height:40px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 38% 35%,#fffbe8,#ffe9a8 72%);box-shadow:0 0 36px rgba(255,233,168,.8)}
+.sky-head{position:absolute;left:22px;top:16px;z-index:4;color:#fff;pointer-events:none}
+.sky-head h2{margin:0;font-size:24px;letter-spacing:.14em;text-shadow:0 2px 16px rgba(140,170,255,.8)}
+.sky-head p{margin:4px 0 0;font-size:13.5px;color:#c9d4ff}
+.sky-note{position:absolute;left:0;right:0;bottom:10px;z-index:4;margin:0;text-align:center;
+  font-size:12px;color:rgba(201,212,255,.75);pointer-events:none}
+.meteor{position:absolute;width:110px;height:2px;border-radius:2px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff);
+  transform:rotate(-24deg);opacity:0}
+.wish-star{position:absolute;z-index:3;width:84px;height:84px;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center}
+.wish-star .halo{position:absolute;inset:2px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,225,150,.55) 0%,rgba(255,205,110,.18) 42%,transparent 68%);
+  animation:haloBreath 2.8s ease-in-out infinite}
+@keyframes haloBreath{0%,100%{transform:scale(.82);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+.wish-star .core-star{position:relative;width:38px;height:38px;pointer-events:none;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  background:radial-gradient(circle,#ffffff 0%,#ffeeb8 38%,#ffd166 72%,#ff9e6b 100%);
+  filter:drop-shadow(0 0 12px rgba(255,209,102,.95));
+  animation:starBreath 2.8s ease-in-out infinite}
+@keyframes starBreath{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+.wish-star.lit .core-star{width:48px;height:48px;
+  filter:drop-shadow(0 0 22px rgba(255,215,120,1))}
+.wish-star.lit .halo{background:radial-gradient(circle,rgba(255,230,160,.8) 0%,rgba(255,205,110,.3) 45%,transparent 70%)}
+.wish-star .wish-label{position:absolute;left:50%;top:74px;transform:translateX(-50%);
+  width:max-content;max-width:168px;padding:4px 12px;border-radius:999px;text-align:center;
+  font-size:12.5px;line-height:1.45;color:#cfd6ff;background:rgba(8,10,38,.5);
+  border:1px solid rgba(180,195,255,.28);backdrop-filter:blur(4px);pointer-events:none;
+  white-space:normal;word-break:break-word}
+.wish-star.lit .wish-label{color:#ffeec2;border-color:rgba(255,214,130,.65);
+  background:rgba(46,32,6,.55);font-weight:700;font-size:13.5px}
+.wish-star:active .core-star{transform:scale(1.25)}
+/* 竖屏提示 */
+@media (orientation:portrait) and (max-width:900px){
+  body.wish-mode .app{max-width:540px}
+  body.wish-mode .topbar{display:flex}
+  .starfield{display:none}
+  .rotate-tip{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;color:#fff;padding:28px 30px 110px;min-height:calc(100dvh - 64px);
+    background:
+      radial-gradient(ellipse 80% 45% at 70% 6%,rgba(90,70,180,.55),transparent 60%),
+      linear-gradient(180deg,#02040f,#0a1440 60%,#1d1a4e)}
+  .rotate-tip h2{margin:26px 0 8px;font-size:25px;letter-spacing:.06em;line-height:1.45}
+  .rotate-tip p{margin:0;font-size:14.5px;line-height:1.75;color:#c9d4ff}
+  .auto-rotate-btn{margin-top:26px;height:52px;padding:0 34px;border-radius:999px;
+    font-size:16px;font-weight:800;color:#5b2a00;
+    background:linear-gradient(135deg,#ffe9a8,#ffd166 55%,#ff9e6b);
+    box-shadow:0 8px 26px rgba(255,180,80,.5)}
+  .auto-rotate-btn:active{transform:scale(.96)}
+}
+.phone-anim{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+.phone-shape{width:52px;height:94px;border:3.5px solid #ffe9a8;border-radius:13px;position:relative;
+  box-shadow:0 0 26px rgba(255,209,102,.45);animation:phoneTurn 2.4s ease-in-out infinite}
+.phone-shape::before{content:"✦";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#ffd166;font-size:26px;text-shadow:0 0 12px rgba(255,209,102,.95)}
+.phone-shape::after{content:"";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  width:16px;height:4px;border-radius:2px;background:rgba(255,233,168,.8)}
+@keyframes phoneTurn{0%,22%{transform:rotate(0)}58%,100%{transform:rotate(-90deg)}}
+.phone-arrow{position:absolute;right:-4px;top:2px;font-size:30px;color:#ffd166;
+  text-shadow:0 0 12px rgba(255,209,102,.8);animation:arrowPulse 2.4s ease-in-out infinite}
+@keyframes arrowPulse{0%,22%{opacity:.25;transform:rotate(0)}58%,100%{opacity:1;transform:rotate(-70deg)}}
+/* 许愿编辑 */
+.wish-card{background:linear-gradient(165deg,#131c4e,#241543 70%);border:1px solid rgba(190,205,255,.35);
+  border-radius:24px;padding:24px 22px;width:min(420px,100%);color:#fff;
+  box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.wish-card h3{margin:0 0 4px;font-size:20px;text-align:center;letter-spacing:.08em}
+.wish-card .lead{font-size:13.5px;color:#c9d4ff;text-align:center;line-height:1.7;margin:0 0 16px}
+.wish-card textarea{width:100%;min-height:92px;border-radius:16px;padding:13px 15px;font-size:16px;
+  line-height:1.65;resize:vertical;outline:none;color:#fff;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(190,205,255,.4)}
+.wish-card textarea:focus{border-color:#ffd166}
+.wish-card textarea::placeholder{color:#93a3dd}
+.wish-count{text-align:right;font-size:12px;color:#93a3dd;margin:6px 2px 0}
+.wish-actions{display:flex;gap:8px;margin-top:14px}
+.wish-save{flex:1.4;height:50px;border-radius:999px;font-size:16px;font-weight:800;color:#5b2a00;
+  background:linear-gradient(135deg,#ffe9a8,#ffd166 55%,#ff9e6b)}
+.wish-clear,.wish-cancel{flex:1;height:50px;border-radius:999px;font-size:15px;font-weight:700;
+  color:#dbe4ff;border:1.5px solid rgba(190,205,255,.45);background:rgba(255,255,255,.06)}
+.wish-save:active,.wish-clear:active,.wish-cancel:active{transform:scale(.96)}
+/* 安装步骤 */
+.step-rows{display:flex;flex-direction:column;gap:10px}
+.step-row{display:flex;gap:12px;align-items:center;background:#fff7fa;border:1px solid var(--line);
+  border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.6}
+.step-row .no{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  background:linear-gradient(135deg,var(--pink),#ff9e6b)}
+.step-row b{background:#ffe9f0;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.other-methods{width:100%;height:44px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--muted)}
+/* 浮窗小杜 */
+.float-ball{position:fixed;right:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:70;width:64px;height:64px;border-radius:50%;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#fffdf8,#ffeeda 62%,#ffdcc4);
+  border:2px solid #ffb8cd;box-shadow:0 10px 26px rgba(160,70,110,.45);
+  touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.float-ball.show{display:flex}
+.float-ball .fb-face{width:42px;height:34px;border-radius:18px;position:relative;
+  background:radial-gradient(circle at 50% 32%,#3d3158,#241b3d 78%)}
+.float-ball .fb-face::before,.float-ball .fb-face::after{content:"";position:absolute;top:11px;
+  width:6px;height:9px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 7px rgba(255,209,102,.95)}
+.float-ball .fb-face::before{left:10px}.float-ball .fb-face::after{right:10px}
+.float-ball .fb-heart{position:absolute;top:-9px;right:-3px;font-size:19px;color:var(--pink);
+  filter:drop-shadow(0 0 6px rgba(255,107,157,.85));animation:pulse 1.6s ease-in-out infinite}
+.float-card{position:fixed;right:16px;bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:71;width:min(276px,calc(100vw - 32px));display:none;background:#fff;border-radius:22px;
+  padding:18px 18px 14px;box-shadow:0 18px 44px rgba(60,30,70,.35);border:1px solid var(--line)}
+.float-card.show{display:block}
+.float-card .fc-head{display:flex;align-items:center;gap:10px}
+.float-card .fc-face{flex:none;width:46px;height:38px;border-radius:19px;position:relative;
+  background:radial-gradient(circle at 50% 32%,#3d3158,#241b3d 78%)}
+.float-card .fc-face::before,.float-card .fc-face::after{content:"";position:absolute;top:12px;
+  width:7px;height:10px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 7px rgba(255,209,102,.95)}
+.float-card .fc-face::before{left:11px}.float-card .fc-face::after{right:11px}
+.float-card .fc-name{flex:1;font-weight:800;font-size:16px}
+.float-card .fc-close{flex:none;width:36px;height:36px;border-radius:50%;background:#ffe9f0;
+  color:var(--pink-d);font-size:16px;font-weight:800;min-height:36px}
+.float-card .fc-text{font-size:15px;line-height:1.75;margin:12px 0 14px;min-height:52px}
+.float-card .fc-btns{display:flex;gap:8px}
+.float-card .fc-btns button{flex:1;height:42px;border-radius:999px;font-size:13.5px;font-weight:700;
+  background:#fff;border:1.5px solid #ffd3e0;color:var(--pink-d)}
+.float-card .fc-btns button:active{background:#ffe9f0;transform:scale(.96)}
+.float-card .fc-tip{font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 0}
 /* ---------- overlays / modals ---------- */
 .overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
   background:rgba(18,9,38,.94);padding:20px}
 .overlay.show{display:flex}
-.final-box{text-align:center;color:#fff;width:min(420px,100%);position:relative;z-index:2}
-.clock{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:0 auto;border-radius:50%;
-  border:3px solid rgba(255,209,102,.85);box-shadow:0 0 44px rgba(255,190,80,.45),inset 0 0 44px rgba(255,190,80,.18);
-  background:radial-gradient(circle,rgba(255,220,150,.1),transparent 68%)}
-.clock .rn{position:absolute;left:50%;top:50%;font-family:Georgia,"Times New Roman",serif;
-  font-size:17px;font-weight:700;color:var(--gold);text-shadow:0 0 10px rgba(255,190,80,.8)}
-.clock .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:118px;font-weight:800;color:#fff;text-shadow:0 0 34px rgba(255,190,80,.95);font-variant-numeric:tabular-nums}
-.final-phrase{font-size:19px;line-height:1.7;margin:22px 6px 6px;min-height:33px;color:#ffe9c9}
-.skip-btn{margin-top:16px;padding:0 26px;height:46px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);
-  color:#fff;font-size:15px;font-weight:700}
-#fw{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.hello2027{display:none}
-.hello2027 .big-hello{font-size:40px;font-weight:900;line-height:1.35;margin:0;
-  background:linear-gradient(135deg,#ffe9a8,#ff9ec4);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 20px rgba(255,160,190,.45))}
-.hello2027 p{font-size:16px;color:#e6d5ff;line-height:1.8;margin:14px 8px 4px}
 .modal-card{background:#fff;border-radius:24px;padding:24px 22px;width:min(420px,100%);max-height:86dvh;overflow-y:auto;color:var(--ink)}
 .modal-card h3{margin:0 0 6px;font-size:19px;text-align:center}
 .modal-card .lead{font-size:14px;color:var(--muted);line-height:1.7;text-align:center;margin:0 0 16px}
@@ -258,10 +328,9 @@ body.night .nav-btn{color:#b7a6d9}
   box-shadow:0 0 44px rgba(255,140,180,.6);display:flex;align-items:center;justify-content:center;
   color:#fff;font-size:20px;font-weight:800;transition:transform 4s ease-in-out;transform:scale(.72)}
 .breath-count{text-align:center;color:var(--muted);font-size:14px;margin:0 0 8px}
-@media (max-width:380px){.cd .cell{width:64px}.cd .num{font-size:29px}.sky h2{font-size:23px}}
+@media (max-width:400px){.install-btn{padding:0 11px;font-size:12.5px}.float-btn{padding:0 10px;font-size:12.5px}.brand b{font-size:17px}}
 @media (prefers-reduced-motion:reduce){
-  .robot,.antenna .heart,.star{animation:none}
-  .lantern{transition:none}
+  .robot,.antenna .heart,.tiny-star,.cluster-star,.wish-star .halo,.wish-star .core-star,.phone-shape,.phone-arrow{animation:none}
 }
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><meta name="mobile-web-app-capable" content="yes"></head>
@@ -269,7 +338,7 @@ body.night .nav-btn{color:#b7a6d9}
 <div class="app">
   <header class="topbar">
     <div class="brand"><b>小杜</b><span>杜兰特留给王雨蝶的小机器人</span></div>
-    <button class="install-btn" id="installBtn" type="button">↓ 添加到主屏幕</button>
+    <div class="top-actions"><button class="float-btn" id="floatBtn" type="button">⧉ 浮窗陪伴</button><button class="install-btn" id="installBtn" type="button">↓ 下载到桌面</button></div>
   </header>
 
   <!-- ============ 陪伴页 ============ -->
@@ -348,148 +417,85 @@ body.night .nav-btn{color:#b7a6d9}
     </section>
   </main>
 
-  <!-- ============ 跨年页 ============ -->
-  <main class="page" id="page-countdown">
-    <section class="sky" id="sky">
-      <div class="moon"></div>
-      <h2>一起跨年</h2>
-      <p class="to">杜兰特 ✕ 王雨蝶 · 奔向 2027</p>
-      <div class="cd" aria-label="距离2027年1月1日零点的倒计时">
-        <div class="cell"><div class="num" id="cdD">0</div><div class="lab">天</div></div>
-        <div class="cell"><div class="num" id="cdH">00</div><div class="lab">时</div></div>
-        <div class="cell"><div class="num" id="cdM">00</div><div class="lab">分</div></div>
-        <div class="cell"><div class="num" id="cdS">00</div><div class="lab">秒</div></div>
+  <!-- ============ 星空许愿页 ============ -->
+  <main class="page page-wish" id="page-wish">
+    <section class="rotate-tip" id="rotateTip" aria-label="请横屏查看星空">
+      <div class="phone-anim" aria-hidden="true">
+        <div class="phone-shape"></div>
+        <div class="phone-arrow">↺</div>
       </div>
-      <p class="cd-date" id="cdDate">距离 2027 年 1 月 1 日零点（北京时间）</p>
-      <div class="castle-wrap">
-        <svg class="castle" viewBox="0 0 540 250" role="img" aria-label="星空下的发光城堡">
-          <defs>
-            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#4a3577"/><stop offset="1" stop-color="#2a1a4e"/>
-            </linearGradient>
-            <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#ffd166" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="270" cy="150" rx="230" ry="120" fill="url(#glow)"/>
-          <g fill="url(#cg)">
-            <rect x="118" y="150" width="52" height="100"/>
-            <rect x="370" y="150" width="52" height="100"/>
-            <rect x="176" y="118" width="60" height="132"/>
-            <rect x="304" y="118" width="60" height="132"/>
-            <rect x="228" y="82" width="84" height="168"/>
-            <rect x="150" y="196" width="240" height="54"/>
-          </g>
-          <g fill="#7a4a8e">
-            <polygon points="108,152 144,104 180,152"/>
-            <polygon points="360,152 396,104 432,152"/>
-            <polygon points="166,120 206,62 246,120"/>
-            <polygon points="294,120 334,62 374,120"/>
-            <polygon points="216,84 270,14 324,84"/>
-          </g>
-          <g stroke="#ffd166" stroke-width="2.5" stroke-linecap="round">
-            <line x1="270" y1="14" x2="270" y2="0"/>
-            <line x1="206" y1="62" x2="206" y2="50"/>
-            <line x1="334" y1="62" x2="334" y2="50"/>
-          </g>
-          <g fill="#ff8fab">
-            <polygon points="270,0 288,5 270,11"/>
-            <polygon points="206,50 220,54 206,59"/>
-            <polygon points="334,50 348,54 334,59"/>
-          </g>
-          <g fill="#ffd166">
-            <rect x="136" y="172" width="9" height="14" rx="4"/><rect x="136" y="202" width="9" height="14" rx="4"/>
-            <rect x="395" y="172" width="9" height="14" rx="4"/><rect x="395" y="202" width="9" height="14" rx="4"/>
-            <rect x="199" y="142" width="10" height="16" rx="5"/><rect x="199" y="176" width="10" height="16" rx="5"/>
-            <rect x="331" y="142" width="10" height="16" rx="5"/><rect x="331" y="176" width="10" height="16" rx="5"/>
-            <rect x="262" y="108" width="16" height="26" rx="8"/>
-            <rect x="240" y="152" width="10" height="16" rx="5"/><rect x="290" y="152" width="10" height="16" rx="5"/>
-            <rect x="186" y="212" width="10" height="15" rx="5"/><rect x="344" y="212" width="10" height="15" rx="5"/>
-          </g>
-          <path d="M248 250 v-34 a22 22 0 0 1 44 0 v34 z" fill="#ffd166" opacity=".92"/>
-        </svg>
-        <div class="clouds" id="clouds"></div>
-      </div>
-      <button class="start-btn" id="startBtn" type="button">一起跨年</button>
-      <p class="start-hint">点它，进入最后十秒——金色时钟陪你数完这一年。</p>
+      <h2>把手机横过来<br>看这片星空</h2>
+      <p>横屏之后星空会自动打开。<br>天上 5 颗最亮的星，是留给你许愿的。</p>
+      <button class="auto-rotate-btn" id="autoRotateBtn" type="button">试试自动横屏</button>
     </section>
-
-    <section class="night-panel" aria-label="新年情书">
-      <h3>一封给王雨蝶的信</h3>
-      <p class="hint">爱心火漆封着，点开它。</p>
-      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="点开情书">
-        <div class="seal">♥</div>
-        <p class="open-tip">点一下，拆开火漆</p>
-        <div class="letter">
-          <p>王雨蝶：</p>
-          <p>这一年，谢谢你出现在我的生活里。很多话当面说不出口，就写在这里——你开心的时候我想陪你笑，你累的时候我想让你靠一靠。距离再远，我的心意都算数。</p>
-          <p>新的一年，愿你被温柔以待，愿我们见面的日子越来越多。零点的烟花，是我提前为你放的。</p>
-          <p class="sign">杜兰特<br>2026 年 12 月 31 日夜</p>
-        </div>
+    <section class="starfield" id="starfield" aria-label="星空许愿，点一颗最亮的星填写心愿">
+      <div class="milkyway"></div>
+      <div class="nebula n1"></div><div class="nebula n2"></div>
+      <div class="sky-moon"></div>
+      <svg id="constellations" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="sky-head">
+        <h2>星空许愿</h2>
+        <p>点一颗最亮的星，把心愿挂上去</p>
       </div>
-    </section>
-
-    <section class="night-panel" aria-label="天灯祈愿">
-      <h3>放一盏天灯</h3>
-      <p class="hint">写下新年愿望，让它飞进星空里。</p>
-      <div class="lantern-sky" id="lanternSky">
-        <div class="lantern" id="lantern"><div class="lamp" id="lampText">心愿</div><div class="flame"></div></div>
-      </div>
-      <form class="wish-row" id="wishForm">
-        <input id="wishInput" type="text" maxlength="24" placeholder="写下你的愿望…" autocomplete="off" aria-label="写下你的愿望">
-        <button type="submit">放天灯</button>
-      </form>
-      <p class="blessing" id="blessing"></p>
+      <button class="wish-star" type="button" data-i="0" style="left:15%;top:34%" aria-label="第1颗许愿星，点我许个愿">
+        <span class="halo"></span><span class="core-star"></span><span class="wish-label">点我许个愿</span>
+      </button>
+      <button class="wish-star" type="button" data-i="1" style="left:34%;top:64%" aria-label="第2颗许愿星，点我许个愿">
+        <span class="halo"></span><span class="core-star"></span><span class="wish-label">点我许个愿</span>
+      </button>
+      <button class="wish-star" type="button" data-i="2" style="left:52%;top:30%" aria-label="第3颗许愿星，点我许个愿">
+        <span class="halo"></span><span class="core-star"></span><span class="wish-label">点我许个愿</span>
+      </button>
+      <button class="wish-star" type="button" data-i="3" style="left:70%;top:62%" aria-label="第4颗许愿星，点我许个愿">
+        <span class="halo"></span><span class="core-star"></span><span class="wish-label">点我许个愿</span>
+      </button>
+      <button class="wish-star" type="button" data-i="4" style="left:87%;top:36%" aria-label="第5颗许愿星，点我许个愿">
+        <span class="halo"></span><span class="core-star"></span><span class="wish-label">点我许个愿</span>
+      </button>
+      <p class="sky-note">心愿只存在这台手机的浏览器里，不会发给任何人 · 再点一次星星可以修改</p>
     </section>
   </main>
 
   <nav class="bottomnav" aria-label="页面切换">
     <button class="nav-btn on" id="navCompanion" type="button">小杜陪伴<small>聊天 · 心情 · 留言</small></button>
-    <button class="nav-btn" id="navCountdown" type="button">跨年倒数<small>倒数 · 情书 · 天灯</small></button>
+    <button class="nav-btn" id="navWish" type="button">星空许愿<small>横屏 · 点亮星星许愿</small></button>
   </nav>
 </div>
 
-<!-- 最后十秒 -->
-<div class="overlay" id="finalOverlay" role="dialog" aria-label="跨年最后十秒">
-  <canvas id="fw"></canvas>
-  <div class="final-box" id="finalBox">
-    <div class="clock" id="clock"><div class="big" id="bigNum">10</div></div>
-    <p class="final-phrase" id="finalPhrase">准备好了吗？</p>
-    <button class="skip-btn" id="skipBtn" type="button">跳过倒数</button>
-  </div>
-  <div class="final-box hello2027" id="helloBox">
-    <p class="big-hello">王雨蝶<br>新年快乐！</p>
-    <p>2027 年，愿你平安喜乐，愿我们岁岁年年。<br>—— 杜兰特</p>
-    <button class="skip-btn" id="helloClose" type="button">进入新年，去拆情书</button>
-  </div>
-</div>
-
 <!-- 安装引导 -->
-<div class="overlay" id="installOverlay" role="dialog" aria-label="添加到主屏幕说明">
+<div class="overlay" id="installOverlay" role="dialog" aria-label="下载到桌面说明">
   <div class="modal-card">
-    <h3>把小杜装到手机上</h3>
-    <p class="lead">不用去应用商店。把这个页面添加到主屏幕，以后点图标就能打开小杜，像 App 一样用。</p>
-    <div class="wechat-tip" id="wechatTip">你现在是在微信里打开的：先点右上角「···」，选<b>在浏览器打开</b>，再按下面的步骤添加。</div>
-    <div class="step-group">
-      <h4>iPhone（Safari）</h4>
-      <ol>
-        <li>用 <b>Safari</b> 打开这个页面</li>
-        <li>点底部中间的<b>分享</b>按钮（方框加箭头）</li>
-        <li>往下滑，点<b>添加到主屏幕</b></li>
-        <li>点右上角<b>添加</b>，桌面上就有「小杜」了</li>
-      </ol>
+    <h3>把小杜下载到桌面</h3>
+    <p class="lead" id="installLead">不用去应用商店。按下面几步点完，桌面上就有「小杜」图标，以后点图标直接打开，像 App 一样用。</p>
+    <div class="wechat-tip" id="wechatTip">你现在是在<b>微信</b>里打开的，微信里装不了：先点右上角「···」，选<b>在浏览器打开</b>，再回到这里点「下载到桌面」。</div>
+    <div class="step-group" id="stepsIos">
+      <h4>iPhone 这样装（Safari）</h4>
+      <div class="step-rows">
+        <div class="step-row"><span class="no">1</span><span>用 <b>Safari</b> 打开这个页面</span></div>
+        <div class="step-row"><span class="no">2</span><span>点屏幕底部的<b>分享</b>按钮（方框加向上箭头）</span></div>
+        <div class="step-row"><span class="no">3</span><span>往下滑，点<b>添加到主屏幕</b></span></div>
+        <div class="step-row"><span class="no">4</span><span>点右上角<b>添加</b>，桌面就有「小杜」了</span></div>
+      </div>
     </div>
-    <div class="step-group">
-      <h4>安卓（Chrome 等浏览器）</h4>
-      <ol>
-        <li>用 <b>Chrome</b> 打开这个页面</li>
-        <li>点右上角<b>菜单（三个点）</b></li>
-        <li>点<b>安装应用</b>或<b>添加到主屏幕</b></li>
-        <li>确认后，桌面上就有「小杜」了</li>
-      </ol>
+    <div class="step-group" id="stepsAndroid">
+      <h4>安卓这样装（Chrome）</h4>
+      <div class="step-rows">
+        <div class="step-row"><span class="no">1</span><span>用 <b>Chrome</b> 打开这个页面</span></div>
+        <div class="step-row"><span class="no">2</span><span>点右上角<b>菜单（三个点）</b></span></div>
+        <div class="step-row"><span class="no">3</span><span>点<b>安装应用</b>，没有就点<b>添加到主屏幕</b></span></div>
+        <div class="step-row"><span class="no">4</span><span>点<b>安装 / 添加</b>确认，桌面就有「小杜」了</span></div>
+      </div>
     </div>
-    <button class="modal-close" id="installClose" type="button">知道了</button>
+    <div class="step-group" id="stepsDesktop">
+      <h4>电脑上这样装（Chrome / Edge）</h4>
+      <div class="step-rows">
+        <div class="step-row"><span class="no">1</span><span>看浏览器地址栏右边的<b>安装图标</b>（小电脑加箭头），点它</span></div>
+        <div class="step-row"><span class="no">2</span><span>没有图标就点右上角<b>菜单</b>，找<b>安装应用 / 将此站点作为应用安装</b></span></div>
+        <div class="step-row"><span class="no">3</span><span>点<b>安装</b>，桌面和开始菜单里就有「小杜」了</span></div>
+      </div>
+    </div>
+    <button class="other-methods" id="otherMethods" type="button">不是这个设备？看其他装法</button>
+    <button class="modal-close" id="installClose" type="button">知道了，去装</button>
   </div>
 </div>
 
@@ -502,6 +508,41 @@ body.night .nav-btn{color:#b7a6d9}
     <p class="breath-count" id="breathCount">吸气 4 秒 · 屏住 4 秒 · 呼气 6 秒</p>
     <button class="modal-close" id="breathClose" type="button">好多了，停下</button>
   </div>
+</div>
+
+<!-- 许愿编辑 -->
+<div class="overlay" id="wishOverlay" role="dialog" aria-label="填写心愿">
+  <div class="wish-card">
+    <h3 id="wishTitle">第 1 颗许愿星</h3>
+    <p class="lead">把心愿写给这颗星星，它会替你亮着。<br>只存在这台手机的浏览器里。</p>
+    <textarea id="wishText" maxlength="60" placeholder="比如：希望今年能和杜兰特多见几次面…" aria-label="填写你的心愿"></textarea>
+    <p class="wish-count"><span id="wishCount">0</span> / 60</p>
+    <div class="wish-actions">
+      <button class="wish-cancel" id="wishCancel" type="button">取消</button>
+      <button class="wish-clear" id="wishClear" type="button">清空</button>
+      <button class="wish-save" id="wishSave" type="button">挂到星星上</button>
+    </div>
+  </div>
+</div>
+
+<!-- 页面内浮窗小杜（系统浮窗不支持时的降级） -->
+<div class="float-ball" id="floatBall" role="button" aria-label="小杜悬浮球，点开陪伴卡，可拖动" tabindex="0">
+  <span class="fb-heart">♥</span>
+  <div class="fb-face"></div>
+</div>
+<div class="float-card" id="floatCard" aria-label="小杜浮窗陪伴">
+  <div class="fc-head">
+    <div class="fc-face"></div>
+    <div class="fc-name">小杜陪着你</div>
+    <button class="fc-close" id="floatCardClose" type="button" aria-label="收起陪伴卡">✕</button>
+  </div>
+  <p class="fc-text" id="floatText"></p>
+  <div class="fc-btns">
+    <button type="button" data-float="comfort">安慰我</button>
+    <button type="button" data-float="miss">想他了</button>
+    <button type="button" data-float="night">晚安</button>
+  </div>
+  <p class="fc-tip">悬浮球可以拖到顺手的位置，点它收起 / 展开</p>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -520,39 +561,72 @@ function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2600)}
 
 /* ---------- 页签 ---------- */
-var pages={companion:$("page-companion"),countdown:$("page-countdown")};
+var pages={companion:$("page-companion"),wish:$("page-wish")};
 function switchTab(name){
   pages.companion.classList.toggle("active",name==="companion");
-  pages.countdown.classList.toggle("active",name==="countdown");
+  pages.wish.classList.toggle("active",name==="wish");
   $("navCompanion").classList.toggle("on",name==="companion");
-  $("navCountdown").classList.toggle("on",name==="countdown");
-  document.body.classList.toggle("night",name==="countdown");
+  $("navWish").classList.toggle("on",name==="wish");
+  document.body.classList.toggle("night",name==="wish");
+  document.body.classList.toggle("wish-mode",name==="wish");
   window.scrollTo(0,0);
+  if(name==="wish"){
+    /* 尝试锁定横屏：多数手机浏览器会拒绝，静默失败，靠竖屏提示兜底 */
+    try{
+      if(screen.orientation&&screen.orientation.lock){
+        var lp=screen.orientation.lock("landscape");
+        if(lp&&lp.catch)lp.catch(function(){});
+      }
+    }catch(e){}
+  }
 }
 $("navCompanion").addEventListener("click",function(){switchTab("companion")});
-$("navCountdown").addEventListener("click",function(){switchTab("countdown")});
+$("navWish").addEventListener("click",function(){switchTab("wish")});
 
-/* ---------- 安装引导 ---------- */
+/* ---------- 下载到桌面 ---------- */
 var deferredPrompt=null;
+var isWeChat=/MicroMessenger/i.test(navigator.userAgent);
+var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||
+  (navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/i.test(navigator.userAgent);
+var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||
+  window.navigator.standalone===true;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e});
-if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone){
-  $("installBtn").textContent="已在主屏幕打开";
+window.addEventListener("appinstalled",function(){
+  isStandalone=true;$("installBtn").textContent="✓ 已在桌面";
+  toast("装好啦，桌面上就有小杜了");
+});
+if(isStandalone)$("installBtn").textContent="✓ 已在桌面";
+if(isWeChat)$("wechatTip").style.display="block";
+var showAllMethods=false;
+function renderInstallSteps(){
+  var groups={ios:$("stepsIos"),android:$("stepsAndroid"),desktop:$("stepsDesktop")};
+  var mine=isIOS?"ios":isAndroid?"android":"desktop";
+  Object.keys(groups).forEach(function(k){
+    groups[k].style.display=(showAllMethods||k===mine)?"block":"none";
+  });
+  $("otherMethods").textContent=showAllMethods?"只看我这个设备的装法":"不是这个设备？看其他装法";
 }
-if(/MicroMessenger/i.test(navigator.userAgent)){$("wechatTip").style.display="block"}
+$("otherMethods").addEventListener("click",function(){
+  showAllMethods=!showAllMethods;renderInstallSteps();
+});
 $("installBtn").addEventListener("click",function(){
+  if(isStandalone){toast("小杜已经在你的桌面上了，点图标就能打开");return}
   if(deferredPrompt){
-    deferredPrompt.prompt();
+    /* 浏览器支持一键安装：直接弹系统安装框 */
+    var showInstallPrompt=deferredPrompt.prompt.bind(deferredPrompt);
+    showInstallPrompt();
     deferredPrompt.userChoice.then(function(c){
-      if(c.outcome==="accepted"){toast("好啦，小杜已经住进你的手机了")}
+      if(c.outcome==="accepted")toast("好啦，小杜已经住进你的桌面了");
       deferredPrompt=null;
-    });
+    }).catch(function(){deferredPrompt=null});
   }else{
+    showAllMethods=false;renderInstallSteps();
     $("installOverlay").classList.add("show");
   }
 });
 $("installClose").addEventListener("click",function(){$("installOverlay").classList.remove("show")});
 $("installOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("show")});
-
 /* ---------- 机器人 ---------- */
 var robot=$("robot"),exprTimer=null;
 function setExpr(expr,hold){
@@ -723,8 +797,8 @@ var rules=[
   {k:["故事","讲一个"],e:"happy",r:null,act:"story"},
   {k:["他说的话","抽一句","纸条"],e:"love",r:null,act:"quote"},
   {k:["呼吸","放松"],e:"sleepy",r:null,act:"breath"},
-  {k:["跨年","倒数","新年","烟花"],e:"happy",r:[
-    "跨年倒数在下面第二个页签里！点「跨年倒数」，有星空城堡、最后十秒金色时钟、情书和天灯，都是杜兰特为你准备的。"]}
+  {k:["星空","许愿","愿望","星星"],e:"happy",r:[
+    "点下面第二个页签「星空许愿」，把手机横过来，就能看到一整片星空。天上 5 颗最亮的星是留给你许愿的，点一颗，把心愿挂上去。"]}
 ];
 var fallbacks=[
   "嗯嗯，小杜在听。你说的这个，后来怎么样了？",
@@ -884,195 +958,266 @@ function closeBreath(){
 }
 $("breathClose").addEventListener("click",closeBreath);
 
-/* ---------- 跨年：星空与云海 ---------- */
-(function(){
-  var sky=$("sky");
-  for(var i=0;i<70;i++){
-    var s=document.createElement("span");s.className="star";
-    var sz=1+Math.random()*2.4;
-    s.style.width=sz+"px";s.style.height=sz+"px";
-    s.style.left=Math.random()*100+"%";s.style.top=Math.random()*46+"%";
-    s.style.animationDelay=(Math.random()*2.6)+"s";
-    sky.appendChild(s);
+/* ---------- 星空许愿：生成星群 ---------- */
+(function buildSky(){
+  var field=$("starfield"),svg=$("constellations");
+  var NS="http://www.w3.org/2000/svg";
+  /* 满天小星星 */
+  for(var i=0;i<230;i++){
+    var t=document.createElement("span");t.className="tiny-star";
+    var sz=(Math.random()<0.12?2.6:1)+Math.random()*1.8;
+    t.style.width=sz+"px";t.style.height=sz+"px";
+    t.style.left=(Math.random()*100)+"%";t.style.top=(Math.random()*96)+"%";
+    t.style.animationDelay=(Math.random()*3)+"s";
+    t.style.animationDuration=(2.2+Math.random()*2.6)+"s";
+    if(Math.random()<0.18)t.style.background="#ffe9c9";
+    else if(Math.random()<0.3)t.style.background="#c9d8ff";
+    field.appendChild(t);
   }
-  var clouds=$("clouds");
-  var cols=["rgba(255,158,190,.5)","rgba(255,182,213,.45)","rgba(255,209,220,.5)","rgba(240,171,252,.35)"];
-  for(var j=0;j<9;j++){
-    var c=document.createElement("div");c.className="cloud";
-    var w=130+Math.random()*170;
-    c.style.width=w+"px";c.style.height=(34+Math.random()*30)+"px";
-    c.style.left=(Math.random()*92-6)+"%";c.style.bottom=(Math.random()*26-8)+"px";
-    c.style.background=cols[j%cols.length];
-    clouds.appendChild(c);
+  /* 一串一串的星群（星座连线） */
+  for(var c=0;c<16;c++){
+    var x=4+Math.random()*88,y=6+Math.random()*80;
+    var ang=Math.random()*Math.PI*2;
+    var n=4+Math.floor(Math.random()*4);
+    var pts=[];
+    for(var j=0;j<n;j++){
+      pts.push([x,y]);
+      ang+=(Math.random()-0.5)*1.5;
+      x+=Math.cos(ang)*(3.5+Math.random()*4.5);
+      y+=Math.sin(ang)*(3.5+Math.random()*4.5);
+      x=Math.max(1,Math.min(99,x));y=Math.max(2,Math.min(96,y));
+    }
+    for(var k=0;k<pts.length-1;k++){
+      var line=document.createElementNS(NS,"line");
+      line.setAttribute("x1",pts[k][0]);line.setAttribute("y1",pts[k][1]);
+      line.setAttribute("x2",pts[k+1][0]);line.setAttribute("y2",pts[k+1][1]);
+      line.setAttribute("stroke","rgba(180,200,255,.30)");
+      line.setAttribute("stroke-width","1");
+      line.setAttribute("vector-effect","non-scaling-stroke");
+      svg.appendChild(line);
+    }
+    pts.forEach(function(pt){
+      var st=document.createElement("span");st.className="cluster-star";
+      var s2=2.6+Math.random()*2.6;
+      st.style.width=s2+"px";st.style.height=s2+"px";
+      st.style.left="calc("+pt[0]+"% - "+(s2/2)+"px)";
+      st.style.top="calc("+pt[1]+"% - "+(s2/2)+"px)";
+      st.style.animationDelay=(Math.random()*3.6)+"s";
+      field.appendChild(st);
+    });
   }
-  var ls=$("lanternSky");
-  for(var k=0;k<36;k++){
-    var st=document.createElement("span");st.className="star";
-    var s2=1+Math.random()*1.8;
-    st.style.width=s2+"px";st.style.height=s2+"px";
-    st.style.left=Math.random()*100+"%";st.style.top=Math.random()*80+"%";
-    st.style.animationDelay=(Math.random()*2.6)+"s";
-    ls.appendChild(st);
+  /* 偶尔一颗流星 */
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduced){
+    setInterval(function(){
+      if(!document.body.classList.contains("wish-mode")||document.hidden)return;
+      if(window.matchMedia("(orientation: portrait) and (max-width: 900px)").matches)return;
+      if(Math.random()<0.45)return;
+      var m=document.createElement("div");m.className="meteor";
+      m.style.left=(45+Math.random()*45)+"%";
+      m.style.top=(4+Math.random()*26)+"%";
+      field.appendChild(m);
+      var anim=m.animate([
+        {transform:"rotate(-24deg) translateX(0)",opacity:0},
+        {opacity:1,offset:0.15},
+        {transform:"rotate(-24deg) translateX(-320px)",opacity:0}
+      ],{duration:1300,easing:"ease-out"});
+      anim.onfinish=function(){m.remove()};
+    },5200);
   }
 })();
 
-/* ---------- 跨年：实时倒计时 ---------- */
-var target=new Date("2027-01-01T00:00:00+08:00").getTime();
-function pad(n){return(n<10?"0":"")+n}
-function tickCd(){
-  var diff=target-Date.now();
-  if(diff<=0){
-    $("cdD").textContent="0";$("cdH").textContent="00";$("cdM").textContent="00";$("cdS").textContent="00";
-    $("cdDate").textContent="2027 年已经到来，王雨蝶，新年快乐！点下面再看一次烟花。";
-    return;
-  }
-  var s=Math.floor(diff/1000);
-  $("cdD").textContent=Math.floor(s/86400);
-  $("cdH").textContent=pad(Math.floor(s%86400/3600));
-  $("cdM").textContent=pad(Math.floor(s%3600/60));
-  $("cdS").textContent=pad(s%60);
+/* ---------- 星空许愿：5 颗许愿星 ---------- */
+var wishes=store.get("wishes",["","","","",""]);
+if(!Array.isArray(wishes)||wishes.length!==5)wishes=["","","","",""];
+var wishStars=Array.prototype.slice.call(document.querySelectorAll(".wish-star"));
+function renderWishes(){
+  wishStars.forEach(function(star,i){
+    var label=star.querySelector(".wish-label");
+    var w=(wishes[i]||"").trim();
+    star.classList.toggle("lit",!!w);
+    label.textContent=w||"点我许个愿";
+    star.setAttribute("aria-label","第"+(i+1)+"颗许愿星"+(w?"，心愿："+w+"，点我修改":"，点我许个愿"));
+  });
 }
-tickCd();setInterval(tickCd,500);
+renderWishes();
+var editingWish=-1;
+function openWishEditor(i){
+  editingWish=i;
+  $("wishTitle").textContent="第 "+(i+1)+" 颗许愿星";
+  $("wishText").value=wishes[i]||"";
+  $("wishCount").textContent=($("wishText").value||"").length;
+  $("wishOverlay").classList.add("show");
+  setTimeout(function(){$("wishText").focus()},60);
+}
+function closeWishEditor(){$("wishOverlay").classList.remove("show");editingWish=-1}
+wishStars.forEach(function(star){
+  star.addEventListener("click",function(){openWishEditor(parseInt(star.dataset.i,10))});
+});
+$("wishText").addEventListener("input",function(){$("wishCount").textContent=this.value.length});
+$("wishSave").addEventListener("click",function(){
+  if(editingWish<0)return;
+  var v=$("wishText").value.trim();
+  wishes[editingWish]=v;
+  store.set("wishes",wishes);renderWishes();closeWishEditor();
+  toast(v?"心愿挂上星星啦，它会替你亮着":"这颗星先空着，想好了再来许");
+});
+$("wishClear").addEventListener("click",function(){
+  if(editingWish<0)return;
+  wishes[editingWish]="";
+  store.set("wishes",wishes);renderWishes();closeWishEditor();
+  toast("心愿摘下来了，星星还在这里等你");
+});
+$("wishCancel").addEventListener("click",closeWishEditor);
+$("wishOverlay").addEventListener("click",function(e){if(e.target===this)closeWishEditor()});
+$("autoRotateBtn").addEventListener("click",function(){
+  function fail(){toast("这台手机不让自动转，手动把手机横过来就好")}
+  try{
+    var el=document.documentElement;
+    var go=function(){
+      if(screen.orientation&&screen.orientation.lock){
+        var p=screen.orientation.lock("landscape");
+        if(p&&p.catch)p.catch(fail);
+      }else fail();
+    };
+    if(el.requestFullscreen){
+      var fp=el.requestFullscreen();
+      if(fp&&fp.then)fp.then(go).catch(function(){go()});
+      else go();
+    }else go();
+  }catch(e){fail()}
+});
 
-/* ---------- 跨年：最后十秒 ---------- */
+/* ---------- 浮窗陪伴 ---------- */
+var floatLines={
+  comfort:["我在呢。累了就靠一靠，什么都不用想，小杜陪你安安静静待一会儿。",
+    "抱抱你。今天的乌云会散的，小杜陪你等天晴。",
+    "你已经很努力了，不用一次做到完美。一步一步来，我在呢。"],
+  miss:["想他啦？小杜先替他抱抱你。他也一定在想你，只是没说出口。",
+    "想念是好事，说明心里装着人。等见面那天，把想念都换成拥抱。"],
+  night:["晚安，王雨蝶。把今天的烦恼留在今天，小杜守着你睡。",
+    "盖好被子，明天见。杜兰特的晚安，小杜也替他带到了。"],
+  hello:["小杜来陪你啦。把我拖到顺手的地方，想我了就点一点。",
+    "我在呢，王雨蝶。忙你的，我在旁边陪着。"]
+};
+function floatSay(kind){return pick(floatLines[kind]||floatLines.hello)}
+var floatBall=$("floatBall"),floatCard=$("floatCard");
+function showFloatBall(){
+  floatBall.classList.add("show");
+  $("floatText").textContent=floatSay("hello");
+  floatCard.classList.add("show");
+  placeFloatCard();
+}
+function placeFloatCard(){
+  if(!floatBall.classList.contains("show"))return;
+  var r=floatBall.getBoundingClientRect();
+  var w=Math.min(276,window.innerWidth-32);
+  var left=Math.max(12,Math.min(r.left+r.width-w,window.innerWidth-w-12));
+  floatCard.style.left=left+"px";floatCard.style.right="auto";
+  if(r.top>window.innerHeight*0.45){
+    floatCard.style.bottom=(window.innerHeight-r.top+12)+"px";floatCard.style.top="auto";
+  }else{
+    floatCard.style.top=(r.bottom+12)+"px";floatCard.style.bottom="auto";
+  }
+}
+$("floatCardClose").addEventListener("click",function(){floatCard.classList.remove("show")});
+floatCard.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-float]");if(!b)return;
+  $("floatText").textContent=floatSay(b.dataset.float);
+  setExpr(b.dataset.float==="miss"?"love":b.dataset.float==="night"?"sleepy":"happy");
+});
+/* 悬浮球拖动（拖动与点击分开） */
 (function(){
-  var clock=$("clock"),romans=["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
-  romans.forEach(function(r,i){
-    var el=document.createElement("span");el.className="rn";el.textContent=r;
-    var ang=i*30*Math.PI/180,rad=41;
-    el.style.transform="translate(-50%,-50%) translate("+(Math.sin(ang)*rad*3.4)+"px,"+(-Math.cos(ang)*rad*3.4)+"px)";
-    clock.appendChild(el);
+  var dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0;
+  floatBall.addEventListener("pointerdown",function(e){
+    dragging=true;moved=false;sx=e.clientX;sy=e.clientY;
+    var r=floatBall.getBoundingClientRect();ox=r.left;oy=r.top;
+    try{floatBall.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  floatBall.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)+Math.abs(dy)>7)moved=true;
+    if(!moved)return;
+    var nx=Math.max(6,Math.min(ox+dx,window.innerWidth-70));
+    var ny=Math.max(6,Math.min(oy+dy,window.innerHeight-70));
+    floatBall.style.left=nx+"px";floatBall.style.top=ny+"px";
+    floatBall.style.right="auto";floatBall.style.bottom="auto";
+    if(floatCard.classList.contains("show"))placeFloatCard();
+  });
+  function endDrag(){
+    if(!dragging)return;dragging=false;
+    if(!moved){
+      var open=floatCard.classList.toggle("show");
+      if(open){$("floatText").textContent=floatSay("hello");placeFloatCard()}
+    }
+  }
+  floatBall.addEventListener("pointerup",endDrag);
+  floatBall.addEventListener("pointercancel",function(){dragging=false});
+  floatBall.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){
+      e.preventDefault();
+      if(floatCard.classList.toggle("show"))placeFloatCard();
+    }
   });
 })();
-var finalPhrases={
-  10:"这一年，谢谢你出现在我的生活里。",
-  9:"你的笑，是我最想保存的画面。",
-  8:"累的时候，记得有人惦记你。",
-  7:"距离再远，心意都算数。",
-  6:"愿你被温柔以待，岁岁平安。",
-  5:"新的一年，我们见面多一点。",
-  4:"把烦恼留在旧年，把好运带进新年。",
-  3:"王雨蝶，准备好迎接 2027 了吗？",
-  2:"最后一秒，把愿望说给星星听。",
-  1:"新年快乐，我的心上人。"
-};
-var finalTimer=null,fwRAF=null,audioCtx=null;
-function beep(freq,dur,vol){
-  try{
-    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==="suspended")audioCtx.resume();
-    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-    o.type="sine";o.frequency.value=freq;
-    g.gain.setValueAtTime(vol||0.08,audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
-    o.connect(g);g.connect(audioCtx.destination);
-    o.start();o.stop(audioCtx.currentTime+dur);
-  }catch(e){}
-}
-function startFinal(){
-  $("finalOverlay").classList.add("show");
-  $("finalBox").style.display="block";
-  $("helloBox").style.display="none";
-  var n=10;
-  function show(){
-    $("bigNum").textContent=n;
-    $("finalPhrase").textContent=finalPhrases[n]||"";
-    beep(n===1?880:520,0.35,0.07);
-  }
-  show();
-  clearInterval(finalTimer);
-  finalTimer=setInterval(function(){
-    n--;
-    if(n<=0){finishFinal();return}
-    show();
-  },1000);
-}
-function finishFinal(){
-  clearInterval(finalTimer);
-  $("finalBox").style.display="none";
-  $("helloBox").style.display="block";
-  beep(784,0.6,0.09);setTimeout(function(){beep(988,0.7,0.09)},180);
-  setTimeout(function(){beep(1175,0.9,0.09)},380);
-  runFireworks();
-}
-$("startBtn").addEventListener("click",startFinal);
-$("skipBtn").addEventListener("click",finishFinal);
-$("helloClose").addEventListener("click",function(){
-  $("finalOverlay").classList.remove("show");
-  if(fwRAF)cancelAnimationFrame(fwRAF);
-  var env=$("envelope");
-  env.scrollIntoView({behavior:"smooth",block:"center"});
-});
-function runFireworks(){
-  var cv=$("fw"),ctx=cv.getContext("2d");
-  cv.width=window.innerWidth;cv.height=window.innerHeight;
-  var parts=[],rockets=[],colors=["#ffd166","#ff8fab","#ffb35c","#fff3c4","#f0abfc","#ff6b9d"];
-  var end=Date.now()+6500;
-  function launch(){
-    rockets.push({x:40+Math.random()*(cv.width-80),y:cv.height,
-      vy:-(9+Math.random()*4),target:cv.height*(0.16+Math.random()*0.34),
-      c:pick(colors)});
-  }
-  for(var i=0;i<3;i++)launch();
-  var lastLaunch=0;
-  function frame(t){
-    ctx.fillStyle="rgba(18,9,38,0.18)";ctx.fillRect(0,0,cv.width,cv.height);
-    if(Date.now()<end&&t-lastLaunch>420){launch();lastLaunch=t}
-    rockets=rockets.filter(function(r){
-      r.y+=r.vy;
-      ctx.fillStyle="#ffe9a8";ctx.beginPath();ctx.arc(r.x,r.y,2.4,0,7);ctx.fill();
-      if(r.y<=r.target){
-        for(var i=0;i<64;i++){
-          var a=Math.random()*Math.PI*2,sp=1+Math.random()*4.6;
-          parts.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
-            life:1,decay:0.008+Math.random()*0.012,c:r.c});
-        }
-        return false;
-      }
-      return true;
+/* 真·系统浮窗（桌面 Chrome / Edge 的 Document Picture-in-Picture），不支持就用悬浮球 */
+function openPipWindow(){
+  return window.documentPictureInPicture.requestWindow({width:320,height:400}).then(function(pip){
+    var doc=pip.document;
+    doc.title="小杜陪着你";
+    var style=doc.createElement("style");
+    style.textContent=
+      "body{margin:0;font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;"+
+      "background:linear-gradient(180deg,#fff3e8,#ffe9f0);color:#3a2b3f;text-align:center;padding:22px 18px}"+
+      ".heart{color:#ff6b9d;font-size:26px;line-height:1}"+
+      ".face{width:104px;height:82px;margin:8px auto 0;border-radius:42px;position:relative;"+
+      "background:radial-gradient(circle at 50% 32%,#3d3158,#241b3d 78%);box-shadow:inset 0 0 18px rgba(0,0,0,.55)}"+
+      ".eye{position:absolute;top:26px;width:13px;height:19px;border-radius:50%;background:#ffe9a8;"+
+      "box-shadow:0 0 10px rgba(255,209,102,.95)}.eye.l{left:28px}.eye.r{right:28px}"+
+      ".mouth{position:absolute;left:50%;top:50px;transform:translateX(-50%);width:24px;height:13px;"+
+      "border:3.5px solid #ffd9e8;border-top:none;border-left-color:transparent;border-right-color:transparent;"+
+      "border-radius:0 0 24px 24px}"+
+      "h1{font-size:18px;margin:14px 0 4px}p{font-size:15px;line-height:1.75;margin:6px 2px 16px;min-height:52px}"+
+      ".btns{display:flex;gap:8px}button{flex:1;height:44px;border-radius:999px;border:1.5px solid #ffd3e0;"+
+      "background:#fff;color:#e84e82;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}"+
+      "button:active{background:#ffe9f0}.tip{font-size:12px;color:#8a7484;margin-top:14px}";
+    doc.head.appendChild(style);
+    doc.body.innerHTML=
+      '<div class="heart">♥</div>'+
+      '<div class="face"><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>'+
+      "<h1>小杜陪着你</h1>"+
+      '<p id="pipText"></p>'+
+      '<div class="btns"><button data-k="comfort">安慰我</button>'+
+      '<button data-k="miss">想他了</button><button data-k="night">晚安</button></div>'+
+      '<div class="tip">这个小窗可以拖到屏幕任何角落，关掉它就回到页面里</div>';
+    var textEl=doc.getElementById("pipText");
+    textEl.textContent=floatSay("hello");
+    doc.querySelectorAll("button[data-k]").forEach(function(b){
+      b.addEventListener("click",function(){textEl.textContent=floatSay(b.dataset.k)});
     });
-    parts=parts.filter(function(p){
-      p.x+=p.vx;p.y+=p.vy;p.vy+=0.045;p.vx*=0.985;p.life-=p.decay;
-      if(p.life<=0)return false;
-      ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;
-      ctx.beginPath();ctx.arc(p.x,p.y,2.1,0,7);ctx.fill();
-      ctx.globalAlpha=1;
-      return true;
-    });
-    if(Date.now()<end+2500||parts.length||rockets.length){
-      fwRAF=requestAnimationFrame(frame);
-    }else{ctx.clearRect(0,0,cv.width,cv.height)}
-  }
-  if(fwRAF)cancelAnimationFrame(fwRAF);
-  fwRAF=requestAnimationFrame(frame);
+  });
 }
-
-/* ---------- 情书与天灯 ---------- */
-var envelope=$("envelope");
-function openLetter(){envelope.classList.add("open")}
-envelope.addEventListener("click",openLetter);
-envelope.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter()}});
-var blessings=[
-  "愿望已经飞进星空啦。2027 年，它会慢慢变成真的。",
-  "天灯带着你的心愿升空了，星星都听见了。",
-  "愿你所愿，皆能如愿；愿你所行，皆是坦途。",
-  "这盏灯替杜兰特守着你的愿望，直到实现那天。",
-  "新的一年，愿王雨蝶平安喜乐，万事顺遂。"
-];
-$("wishForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var wish=$("wishInput").value.trim()||"平安喜乐";
-  var lantern=$("lantern");
-  $("lampText").textContent=wish;
-  lantern.classList.remove("fly");lantern.style.opacity="0";
-  void lantern.offsetWidth;
-  lantern.style.opacity="";
-  requestAnimationFrame(function(){lantern.classList.add("fly")});
-  $("blessing").textContent="「"+wish+"」——"+pick(blessings);
-  $("wishInput").value="";
-  beep(660,0.5,0.05);
+$("floatBtn").addEventListener("click",function(){
+  var canPip=("documentPictureInPicture" in window)&&window.documentPictureInPicture&&
+    !isAndroid&&!isIOS;
+  if(canPip){
+    var settled=false;
+    var timer=setTimeout(function(){
+      if(!settled){settled=true;showFloatBall()}
+    },1500);
+    openPipWindow().then(function(){
+      settled=true;clearTimeout(timer);
+    }).catch(function(){
+      if(!settled){settled=true;clearTimeout(timer);showFloatBall()}
+    });
+  }else{
+    if(floatBall.classList.contains("show")){
+      if(floatCard.classList.toggle("show"))placeFloatCard();
+    }else showFloatBall();
+  }
 });
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script></body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body>
 </html>
