@@ -492,7 +492,7 @@ body.wish-mode .nav-btn{max-width:340px}
 .fb-core{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;z-index:3;
   background:radial-gradient(circle at 40% 34%,#e6fdff,#57d8e8 70%,#25a9bf);border:2.5px solid #e8a33d;
   box-shadow:0 0 10px rgba(87,216,232,.9)}
-.float-card .fc-face{width:54px;height:46px;border-radius:22px;overflow:visible;
+.float-card .fc-face{width:54px;height:46px;border-radius:22px;overflow:hidden;position:relative;
   background:radial-gradient(circle at 50% 30%,#fffaf0,#fff3dc 75%,#ffe9c9);
   border:2px solid #f2dab4;box-shadow:inset 0 -5px 9px rgba(232,190,140,.4)}
 .float-card .fc-face::before,.float-card .fc-face::after{top:17px;width:7.5px;height:8.5px;background:#2b2118;box-shadow:none}
@@ -1553,8 +1553,7 @@ var floatBall=$("floatBall"),floatCard=$("floatCard");
 function showFloatBall(){
   floatBall.classList.add("show");
   $("floatText").textContent=floatSay("hello");
-  floatCard.classList.add("show");
-  placeFloatCard();
+  floatCard.classList.remove("show");
 }
 function placeFloatCard(){
   if(!floatBall.classList.contains("show"))return;
