@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="小杜">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="小杜——杜兰特留给王雨蝶的小机器人：陪伴聊天与星空许愿。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b2566'/%3E%3Crect x='18' y='28' width='64' height='52' rx='26' fill='%23fff3e0'/%3E%3Crect x='28' y='38' width='44' height='30' rx='15' fill='%232b2140'/%3E%3Ccircle cx='42' cy='52' r='4' fill='%23ffd166'/%3E%3Ccircle cx='58' cy='52' r='4' fill='%23ffd166'/%3E%3Cpath d='M50 28v-8' stroke='%23ffd166' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 20c-6-7-16-1-11 6 3 4 11 8 11 8s8-4 11-8c5-7-5-13-11-6z' fill='%23ff6b9d'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b2566'/%3E%3Crect x='18' y='28' width='64' height='52' rx='26' fill='%23fff3e0'/%3E%3Crect x='28' y='38' width='44' height='30' rx='15' fill='%232b2140'/%3E%3Ccircle cx='42' cy='52' r='4' fill='%23ffd166'/%3E%3Ccircle cx='58' cy='52' r='4' fill='%23ffd166'/%3E%3Cpath d='M50 28v-8' stroke='%23ffd166' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 20c-6-7-16-1-11 6 3 4 11 8 11 8s8-4 11-8c5-7-5-13-11-6z' fill='%23ff6b9d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b2566'/%3E%3Ccircle cx='50' cy='14' r='9' fill='%23f07f3c'/%3E%3Cpath d='M41 14h18M50 5v18' stroke='%23782d0a' stroke-width='2'/%3E%3Crect x='16' y='28' width='68' height='56' rx='28' fill='%23fff3e0'/%3E%3Cpath d='M16 44a34 20 0 0 1 68 0l-8-6-7 7-8-7-9 7-9-7-9 7-8-7z' fill='%23241f3d'/%3E%3Crect x='27' y='46' width='46' height='28' rx='14' fill='%232b2140'/%3E%3Cpath d='M33 53l11-2M67 53l-11-2' stroke='%23ffe3b8' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='61' r='3.6' fill='%23ffd166'/%3E%3Ccircle cx='59' cy='61' r='3.6' fill='%23ffd166'/%3E%3Cpath d='M22 84h56v-8H22z' fill='%232c4a8f'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b2566'/%3E%3Ccircle cx='50' cy='14' r='9' fill='%23f07f3c'/%3E%3Cpath d='M41 14h18M50 5v18' stroke='%23782d0a' stroke-width='2'/%3E%3Crect x='16' y='28' width='68' height='56' rx='28' fill='%23fff3e0'/%3E%3Cpath d='M16 44a34 20 0 0 1 68 0l-8-6-7 7-8-7-9 7-9-7-9 7-8-7z' fill='%23241f3d'/%3E%3Crect x='27' y='46' width='46' height='28' rx='14' fill='%232b2140'/%3E%3Cpath d='M33 53l11-2M67 53l-11-2' stroke='%23ffe3b8' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='61' r='3.6' fill='%23ffd166'/%3E%3Ccircle cx='59' cy='61' r='3.6' fill='%23ffd166'/%3E%3Cpath d='M22 84h56v-8H22z' fill='%232c4a8f'/%3E%3C/svg%3E">
 <title>小杜 · 给王雨蝶</title>
 <style>
 :root{
@@ -97,6 +97,104 @@ body.night .nav-btn{color:#b7a6d9}
   background:radial-gradient(circle at 40% 35%,#c8fbff,#57d8e8 65%,#2aa7bd);box-shadow:0 0 14px rgba(87,216,232,.9)}
 .arm{position:absolute;top:118px;width:34px;height:16px;border-radius:9px;background:#ffe3cd;box-shadow:0 4px 8px rgba(190,110,90,.25)}
 .arm.l{left:2px;transform:rotate(32deg)}.arm.r{right:2px;transform:rotate(-32deg)}
+/* ---------- 小杜男生版形象：短发+浓眉+球衣+运动鞋，圆润可爱 ---------- */
+.robot{touch-action:none;-webkit-user-select:none}
+.robot-inner{position:absolute;inset:0;transform-origin:50% 88%}
+.antenna .ball{position:relative;width:30px;height:30px;margin:0 auto;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffb37a,#f07f3c 68%,#d95f22);
+  box-shadow:0 3px 9px rgba(217,95,34,.5);animation:pulse 1.9s ease-in-out infinite;overflow:hidden}
+.antenna .ball::before,.antenna .ball::after{content:"";position:absolute;background:rgba(120,45,10,.55)}
+.antenna .ball::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+.antenna .ball::after{left:0;top:50%;width:100%;height:2px;transform:translateY(-50%)}
+.antenna .stem{height:14px;background:#b9a58f}
+.ear{background:#f0c49c;top:100px}
+.hair{position:absolute;left:50%;top:36px;transform:translateX(-50%);width:154px;height:56px;z-index:4;
+  background:linear-gradient(180deg,#3a3358,#241f3d);
+  clip-path:polygon(2% 78%,0 42%,7% 18%,20% 4%,38% 0,58% 0,76% 3%,90% 14%,98% 34%,99% 74%,92% 60%,85% 82%,76% 62%,66% 86%,56% 64%,45% 88%,35% 64%,25% 84%,16% 62%,8% 80%)}
+.face{top:70px;height:80px;z-index:3}
+.brow{position:absolute;top:15px;width:22px;height:6px;border-radius:4px;background:#ffe3b8;
+  box-shadow:0 0 6px rgba(255,209,102,.55);transition:transform .2s}
+.brow.l{left:23px;transform:rotate(-7deg)}.brow.r{right:23px;transform:rotate(7deg)}
+.robot[data-expr="dizzy"] .brow.l{transform:rotate(16deg) translateY(3px)}
+.robot[data-expr="dizzy"] .brow.r{transform:rotate(-16deg) translateY(3px)}
+.robot[data-expr="sad"] .brow.l{transform:rotate(14deg)}
+.robot[data-expr="sad"] .brow.r{transform:rotate(-14deg)}
+.robot[data-expr="happy"] .brow,.robot[data-expr="love"] .brow{transform:translateY(-3px)}
+.eye{top:30px;width:12px;height:17px}
+.robot.blink .eye{top:38px}
+.robot[data-expr="love"] .eye{top:24px}
+.robot[data-expr="dizzy"] .eye,.robot[data-expr="pinch"] .eye{background:none;box-shadow:none;
+  color:#ffe9a8;font-size:18px;font-weight:800;width:auto;height:auto;top:24px;line-height:1}
+.robot[data-expr="happy"] .eye{top:34px}
+.robot[data-expr="sleepy"] .eye{top:37px}
+.robot[data-expr="sad"] .eye{top:34px}
+.mouth{top:54px;width:26px;transform:translateX(-46%) rotate(-4deg)}
+.robot[data-expr="dizzy"] .mouth{width:13px;height:13px;border:3.5px solid #ffd9e8;border-radius:50%;top:56px}
+.robot[data-expr="pinch"] .mouth{width:12px;height:9px;border:3px solid #ffd9e8;border-radius:50%;top:57px}
+.robot[data-expr="sad"] .mouth{top:62px}
+.robot[data-expr="sleepy"] .mouth{top:56px}
+.cheek{top:126px;width:22px;height:12px;background:rgba(244,164,110,.38);z-index:3}
+.outfit{position:absolute;left:50%;top:140px;transform:translateX(-50%);width:136px;height:56px;z-index:2;
+  background:linear-gradient(180deg,#2c4a8f,#1d3266);border-radius:14px 14px 44px 44px/10px 10px 38px 38px;
+  box-shadow:inset 0 -8px 16px rgba(0,0,0,.3);overflow:hidden}
+.outfit::before{content:"";position:absolute;left:50%;top:-14px;transform:translateX(-50%);
+  width:52px;height:34px;border-radius:50%;background:#ffeeda;
+  box-shadow:0 0 0 4px #f07f3c}
+.outfit::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:5px;
+  background:repeating-linear-gradient(90deg,#fff 0 14px,#f07f3c 14px 28px);opacity:.9}
+.jersey-no{position:absolute;right:20px;top:15px;font-size:25px;font-weight:900;color:#fff;
+  font-style:italic;text-shadow:2px 2px 0 #f07f3c;line-height:1}
+.core{top:152px;width:17px;height:17px;z-index:3}
+.arm{top:128px;width:36px;height:17px;background:linear-gradient(90deg,#2c4a8f 55%,#f6cf9f 56%);z-index:3;transition:transform .35s}
+.arm.r{background:linear-gradient(270deg,#2c4a8f 55%,#f6cf9f 56%)}
+.shoe{position:absolute;bottom:0;width:46px;height:19px;z-index:3;border-radius:16px 20px 8px 8px;
+  background:linear-gradient(180deg,#fff 0 45%,#2c4a8f 46% 78%,#f07f3c 79%);
+  box-shadow:0 4px 8px rgba(90,60,40,.3)}
+.shoe.l{left:34px;transform:rotate(-4deg)}.shoe.r{right:34px;transform:rotate(4deg) scaleX(-1)}
+/* 解压动作动画 */
+.robot.act-punch .robot-inner{animation:actPunch .65s ease}
+@keyframes actPunch{0%{transform:translateX(0) rotate(0)}18%{transform:translateX(-17px) rotate(-9deg)}38%{transform:translateX(14px) rotate(8deg)}58%{transform:translateX(-10px) rotate(-6deg)}78%{transform:translateX(6px) rotate(3deg)}100%{transform:translateX(0) rotate(0)}}
+.robot.act-kick .robot-inner{animation:actKick 1.25s ease}
+@keyframes actKick{0%{transform:translate(0,0) rotate(0)}16%{transform:translate(86px,-72px) rotate(190deg) scale(.94)}34%{transform:translate(118px,-6px) rotate(352deg)}48%{transform:translate(112px,4px) rotate(360deg) scale(1.08,.82)}62%{transform:translate(74px,2px) rotate(360deg) scale(1,.9)}78%{transform:translate(34px,-8px) rotate(360deg)}92%{transform:translate(6px,0) rotate(360deg) scale(1.04,.94)}100%{transform:translate(0,0) rotate(360deg)}}
+.robot.act-belly .robot-inner{animation:actBelly .7s ease}
+@keyframes actBelly{0%{transform:scale(1,1)}25%{transform:scale(1.13,.84)}48%{transform:scale(.92,1.1)}70%{transform:scale(1.06,.94)}100%{transform:scale(1,1)}}
+.robot.act-pat .robot-inner{animation:actPat .75s ease}
+@keyframes actPat{0%{transform:scale(1,1)}30%{transform:scale(1.07,.88) translateY(7px)}55%{transform:scale(.97,1.05)}100%{transform:scale(1,1)}}
+.robot.act-hug .robot-inner{animation:actHug .95s ease}
+@keyframes actHug{0%{transform:scale(1)}35%{transform:scale(1.17) translateY(-4px)}70%{transform:scale(1.13)}100%{transform:scale(1)}}
+.robot.act-hug .arm.l{transform:rotate(-38deg) scale(1.25)}
+.robot.act-hug .arm.r{transform:rotate(38deg) scale(1.25)}
+.robot.act-pinch .face{animation:actPinch .8s ease}
+@keyframes actPinch{0%{transform:translateX(-50%) scale(1,1)}22%{transform:translateX(-58%) scale(1.22,.82)}45%{transform:translateX(-42%) scale(.84,1.14)}68%{transform:translateX(-54%) scale(1.12,.92)}100%{transform:translateX(-50%) scale(1,1)}}
+.robot.pinching .face{transition:none}
+.face.rebound,.robot-inner.rebound{transition:transform .45s cubic-bezier(.2,2.2,.4,1)}
+.fx-pop{position:absolute;z-index:6;font-size:23px;font-weight:900;color:#e84e82;pointer-events:none;
+  text-shadow:0 2px 0 #fff,0 0 14px rgba(255,107,157,.55);animation:fxPop .95s ease-out forwards;white-space:nowrap}
+@keyframes fxPop{0%{opacity:0;transform:scale(.5) rotate(-8deg)}22%{opacity:1;transform:scale(1.25) rotate(3deg)}100%{opacity:0;transform:translateY(-46px) scale(1) rotate(7deg)}}
+.float-star{position:absolute;font-size:21px;color:#ffb02e;pointer-events:none;z-index:5;
+  animation:starSpin 1.1s ease-out forwards;text-shadow:0 0 10px rgba(255,176,46,.85)}
+@keyframes starSpin{0%{opacity:0;transform:translateY(6px) rotate(0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-62px) rotate(220deg) scale(1.2)}}
+/* 解压互动区 */
+.robot-speech{position:relative;max-width:400px;margin:12px auto 0;background:#fff;border:1.5px solid #ffd3e0;
+  border-radius:18px;padding:10px 16px;font-size:15px;font-weight:700;line-height:1.6;color:var(--ink);
+  box-shadow:0 5px 16px rgba(190,110,130,.16);min-height:48px;display:flex;align-items:center;justify-content:center}
+.robot-speech::before{content:"";position:absolute;left:50%;top:-8px;width:14px;height:14px;background:#fff;
+  border-left:1.5px solid #ffd3e0;border-top:1.5px solid #ffd3e0;transform:translateX(-50%) rotate(45deg)}
+.relief-hint{margin:12px 4px 0;font-size:14.5px;font-weight:800;color:var(--pink-d);line-height:1.6}
+.relief-hint small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.relief-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:440px;margin:12px auto 0}
+.relief-btn{height:50px;border-radius:16px;background:#fff;border:1.5px solid #ffd3e0;font-size:15.5px;
+  font-weight:800;color:var(--pink-d);box-shadow:0 3px 10px rgba(190,110,130,.12)}
+.relief-btn:active{transform:scale(.93);background:#ffe9f0}
+.relief-btn.hot{background:linear-gradient(135deg,var(--pink),#ff8f6b);color:#fff;border-color:transparent}
+.combo{max-width:440px;margin:12px auto 0;background:rgba(255,255,255,.78);border:1px solid var(--line);
+  border-radius:16px;padding:10px 14px;text-align:left}
+.combo-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--muted)}
+.combo-line b{font-size:17px;color:var(--pink-d)}
+.combo-bar{height:9px;border-radius:99px;background:#f6e0e8;margin-top:8px;overflow:hidden}
+.combo-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb02e,var(--pink));
+  transition:width .35s ease}
+.combo-next{font-size:12px;color:var(--muted);margin-top:6px}
 .robot-shadow{width:120px;height:16px;margin:2px auto 0;border-radius:50%;background:rgba(160,90,90,.22);filter:blur(4px)}
 .float-heart{position:absolute;font-size:20px;color:var(--pink);pointer-events:none;z-index:5;
   animation:rise 1.5s ease-out forwards;text-shadow:0 0 8px rgba(255,107,157,.7)}
@@ -308,6 +406,20 @@ body.wish-mode .nav-btn{max-width:340px}
   background:#fff;border:1.5px solid #ffd3e0;color:var(--pink-d)}
 .float-card .fc-btns button:active{background:#ffe9f0;transform:scale(.96)}
 .float-card .fc-tip{font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+/* 浮窗小杜同步男生版：短发+篮球 */
+.fb-hair,.fc-hair{position:absolute;left:50%;transform:translateX(-50%);z-index:2;
+  background:linear-gradient(180deg,#3a3358,#241f3d);
+  clip-path:polygon(2% 80%,0 40%,10% 14%,30% 2%,58% 0,84% 8%,98% 34%,99% 76%,88% 58%,76% 84%,62% 60%,46% 86%,32% 60%,18% 82%,8% 60%)}
+.fb-hair{top:-7px;width:48px;height:19px}
+.fc-hair{top:-8px;width:52px;height:21px}
+.float-ball .fb-ball{position:absolute;top:-11px;right:-5px;width:21px;height:21px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#ffb37a,#f07f3c 70%,#d95f22);
+  box-shadow:0 2px 7px rgba(217,95,34,.55);animation:pulse 1.9s ease-in-out infinite;overflow:hidden}
+.float-ball .fb-ball::before,.float-ball .fb-ball::after{content:"";position:absolute;background:rgba(120,45,10,.55)}
+.float-ball .fb-ball::before{left:50%;top:0;width:1.5px;height:100%;transform:translateX(-50%)}
+.float-ball .fb-ball::after{left:0;top:50%;width:100%;height:1.5px;transform:translateY(-50%)}
+.float-ball .fb-face::before,.float-ball .fb-face::after{top:14px}
+.float-card .fc-face::before,.float-card .fc-face::after{top:15px}
 /* ---------- overlays / modals ---------- */
 .overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
   background:rgba(18,9,38,.94);padding:20px}
@@ -330,7 +442,7 @@ body.wish-mode .nav-btn{max-width:340px}
 .breath-count{text-align:center;color:var(--muted);font-size:14px;margin:0 0 8px}
 @media (max-width:400px){.install-btn{padding:0 11px;font-size:12.5px}.float-btn{padding:0 10px;font-size:12.5px}.brand b{font-size:17px}}
 @media (prefers-reduced-motion:reduce){
-  .robot,.antenna .heart,.tiny-star,.cluster-star,.wish-star .halo,.wish-star .core-star,.phone-shape,.phone-arrow{animation:none}
+  .robot,.antenna .heart,.antenna .ball,.float-ball .fb-ball,.robot-inner,.face,.fx-pop,.float-star,.tiny-star,.cluster-star,.wish-star .halo,.wish-star .core-star,.phone-shape,.phone-arrow{animation:none}
 }
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><meta name="mobile-web-app-capable" content="yes"></head>
@@ -344,19 +456,41 @@ body.wish-mode .nav-btn{max-width:340px}
   <!-- ============ 陪伴页 ============ -->
   <main class="page active" id="page-companion">
     <section class="robot-zone">
-      <div class="robot" id="robot" data-expr="normal" role="button" aria-label="小杜机器人，点一点它" tabindex="0">
-        <div class="antenna"><span class="heart">♥</span><div class="stem"></div></div>
-        <div class="ear l"></div><div class="ear r"></div>
-        <div class="rbody"></div>
-        <div class="face">
-          <div class="eye l" id="eyeL"></div><div class="eye r" id="eyeR"></div>
-          <div class="mouth"></div>
+      <div class="robot" id="robot" data-expr="normal" role="button" aria-label="小杜机器人：按住脸颊拖动可以捏脸，点身体可以戳他" tabindex="0">
+        <div class="robot-inner" id="robotInner">
+          <div class="antenna"><div class="ball"></div><div class="stem"></div></div>
+          <div class="ear l"></div><div class="ear r"></div>
+          <div class="rbody"></div>
+          <div class="outfit"><span class="jersey-no">7</span></div>
+          <div class="face" id="robotFace">
+            <div class="brow l"></div><div class="brow r"></div>
+            <div class="eye l" id="eyeL"></div><div class="eye r" id="eyeR"></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="hair"></div>
+          <div class="cheek l"></div><div class="cheek r"></div>
+          <div class="core"></div>
+          <div class="arm l"></div><div class="arm r"></div>
+          <div class="shoe l"></div><div class="shoe r"></div>
         </div>
-        <div class="cheek l"></div><div class="cheek r"></div>
-        <div class="core"></div>
-        <div class="arm l"></div><div class="arm r"></div>
       </div>
       <div class="robot-shadow"></div>
+      <p class="robot-speech" id="robotSpeech">来吧王雨蝶，压力大就冲我来！</p>
+      <p class="relief-hint">压力大就捏我揍我，我替杜兰特挨着
+        <small>按住我的脸颊拖一拖能捏脸，快速连点我身体也能揍我</small></p>
+      <div class="relief-btns" id="reliefBtns">
+        <button type="button" class="relief-btn" data-act="pinch">捏脸</button>
+        <button type="button" class="relief-btn hot" data-act="punch">揍他</button>
+        <button type="button" class="relief-btn hot" data-act="kick">踹一脚</button>
+        <button type="button" class="relief-btn" data-act="belly">戳肚子</button>
+        <button type="button" class="relief-btn" data-act="pat">摸摸头</button>
+        <button type="button" class="relief-btn" data-act="hug">抱抱</button>
+      </div>
+      <div class="combo" aria-label="解压连击计数">
+        <div class="combo-line"><span>解压连击 <b id="comboCount">×0</b></span><span>累计捏揍 <span id="comboTotal">0</span> 次</span></div>
+        <div class="combo-bar"><div class="combo-fill" id="comboFill"></div></div>
+        <div class="combo-next" id="comboNext">连着来 10 次，小杜有句话跟你说</div>
+      </div>
       <p class="greeting" id="greeting">你好呀，王雨蝶</p>
       <p class="subline">我是小杜，是杜兰特留给你的小机器人——我不是他本人，但我肚子里装的全是他的心意。他不在你身边的时候，我先陪你。</p>
       <div class="note-card">
@@ -527,12 +661,12 @@ body.wish-mode .nav-btn{max-width:340px}
 
 <!-- 页面内浮窗小杜（系统浮窗不支持时的降级） -->
 <div class="float-ball" id="floatBall" role="button" aria-label="小杜悬浮球，点开陪伴卡，可拖动" tabindex="0">
-  <span class="fb-heart">♥</span>
-  <div class="fb-face"></div>
+  <span class="fb-ball"></span>
+  <div class="fb-face"><div class="fb-hair"></div></div>
 </div>
 <div class="float-card" id="floatCard" aria-label="小杜浮窗陪伴">
   <div class="fc-head">
-    <div class="fc-face"></div>
+    <div class="fc-face"><div class="fc-hair"></div></div>
     <div class="fc-name">小杜陪着你</div>
     <button class="fc-close" id="floatCardClose" type="button" aria-label="收起陪伴卡">✕</button>
   </div>
@@ -631,8 +765,8 @@ $("installOverlay").addEventListener("click",function(e){if(e.target===this)this
 var robot=$("robot"),exprTimer=null;
 function setExpr(expr,hold){
   robot.setAttribute("data-expr",expr);
-  $("eyeL").textContent=expr==="love"?"♥":"";
-  $("eyeR").textContent=expr==="love"?"♥":"";
+  $("eyeL").textContent=expr==="love"?"♥":expr==="dizzy"?"✕":expr==="pinch"?">":"";
+  $("eyeR").textContent=expr==="love"?"♥":expr==="dizzy"?"✕":expr==="pinch"?"<":"";
   clearTimeout(exprTimer);
   if(expr!=="normal"){exprTimer=setTimeout(function(){setExpr("normal")},hold||4200)}
 }
@@ -655,12 +789,163 @@ function spawnHearts(n){
     (function(el){setTimeout(function(){el.remove()},1900)})(h);
   }
 }
-function pokeRobot(){
-  robot.classList.remove("jump");void robot.offsetWidth;robot.classList.add("jump");
-  setExpr("love");spawnHearts(6);
+/* ---------- 解压互动：捏脸 / 揍他 / 踹他 / 戳肚子 / 摸头 / 抱抱 ---------- */
+var robotInner=$("robotInner"),robotFace=$("robotFace");
+function robotSay(t){$("robotSpeech").textContent=t}
+function spawnStars(n){
+  var zone=robot.parentElement;
+  for(var i=0;i<n;i++){
+    var s=document.createElement("span");
+    s.className="float-star";s.textContent="✦";
+    s.style.left=(36+Math.random()*28)+"%";
+    s.style.top=(46+Math.random()*46)+"px";
+    s.style.fontSize=(16+Math.random()*13)+"px";
+    s.style.animationDelay=(i*0.07)+"s";
+    zone.appendChild(s);
+    (function(el){setTimeout(function(){el.remove()},1400)})(s);
+  }
 }
-robot.addEventListener("click",pokeRobot);
-robot.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pokeRobot()}});
+function spawnFx(t,left,top){
+  var zone=robot.parentElement;
+  var f=document.createElement("span");
+  f.className="fx-pop";f.textContent=t;
+  f.style.left=left;f.style.top=top;
+  zone.appendChild(f);
+  setTimeout(function(){f.remove()},1000);
+}
+var reliefLines={
+  pinch:["唔唔唔……脸都被你捏变形啦！捏吧捏吧，压力都捏我脸上。",
+    "轻点轻点，帅脸要被你捏成包子了……不过你开心最重要，再来一下？",
+    "捏成这样还帅不帅？嘿嘿，捏完记得把我脸揉回去哦。",
+    "这手劲，一看就是攒了不少压力。都发泄出来，我扛得住！"],
+  punch:["哎哟！打吧打吧，压力都打我身上，打完就不许自己憋着了。",
+    "好拳法！杜兰特替你挨这一拳，心里还美滋滋的。",
+    "晕了晕了，满天星星……但你解气了就值，再来一拳？",
+    "揍我可以，不许揍自己哦。有什么气，冲我来。"],
+  kick:["啊——飞啦！……我爬回来了。这一脚，压力至少飞走一半吧？",
+    "咻——砰！好脚法，杜兰特的替身申请工伤……开玩笑的，你解压就好。",
+    "翻滚三圈半，满分落地！踹完心情好点没？",
+    "这一脚够劲！把不开心都踹到天边去，别让它回来。"],
+  belly:["嘿嘿嘿，痒！肚子里的发光小核心都被你戳亮了。",
+    "戳吧戳吧，软乎乎的，专治心情不好。",
+    "哎哟，腹肌……好吧是圆肚子。但它是杜兰特留给你的位置，随便戳。"],
+  pat:["嘿嘿，被摸头了。杜兰特说，你摸我头的时候最温柔。",
+    "眯眼享受中……再摸两下，今天的压力就清零了。",
+    "摸摸头，烦恼走。换我摸摸你的头：乖，今天辛苦啦。"],
+  hug:["抱住啦！这一抱替杜兰特抱的，抱到你心情好为止。",
+    "抱紧紧。压力大就抱我，抱完我们再一起想办法。",
+    "嘿嘿，充电完成。王雨蝶的电量：满格！"]
+};
+var combo=0,comboTotal=store.get("reliefTotal",0),comboTimer=null;
+var milestones=[10,30,50,100];
+var milestoneLines={
+  10:"连击 10 次！压力清掉一大半啦。王雨蝶，记住：不开心就冲我来，别自己扛。",
+  30:"30 连击！今天的压力被你揍得差不多了。剩下的，交给好好吃饭和早点睡觉。",
+  50:"50 连击，解压大师！杜兰特要是知道你这么能打，肯定又心疼又骄傲。",
+  100:"100 连击！！小杜已经被你盘包浆了。但只要你开心，我随时待命。"
+};
+function renderCombo(){
+  $("comboCount").textContent="×"+combo;
+  $("comboTotal").textContent=comboTotal;
+  var next=null;
+  for(var i=0;i<milestones.length;i++){if(combo<milestones[i]){next=milestones[i];break}}
+  if(next){
+    var prev=0;
+    milestones.forEach(function(m){if(m<next)prev=m});
+    $("comboFill").style.width=Math.min(100,(combo-prev)/(next-prev)*100)+"%";
+    $("comboNext").textContent="再连着来 "+(next-combo)+" 次（到 "+next+" 连击），小杜有句话跟你说";
+  }else{
+    $("comboFill").style.width="100%";
+    $("comboNext").textContent="连击拉满啦，你就是解压大师";
+  }
+}
+function bumpCombo(){
+  combo++;comboTotal++;store.set("reliefTotal",comboTotal);renderCombo();
+  clearTimeout(comboTimer);
+  comboTimer=setTimeout(function(){combo=0;renderCombo()},15000);
+  if(milestoneLines[combo]){
+    var line=milestoneLines[combo];
+    setTimeout(function(){
+      robotSay(line);toast("解压连击 ×"+combo);
+      spawnHearts(8);spawnStars(6);
+    },650);
+  }
+}
+renderCombo();
+var actTimer=null;
+function doRelief(kind){
+  bumpCombo();
+  robotSay(pick(reliefLines[kind]));
+  ["act-punch","act-kick","act-belly","act-pat","act-hug","act-pinch"].forEach(function(c){
+    robot.classList.remove(c);
+  });
+  void robot.offsetWidth;
+  robot.classList.add("act-"+kind);
+  clearTimeout(actTimer);
+  actTimer=setTimeout(function(){robot.classList.remove("act-"+kind)},1400);
+  if(kind==="punch"){setExpr("dizzy",2600);spawnStars(7);spawnFx("砰！","63%","58px")}
+  else if(kind==="kick"){setExpr("dizzy",3200);spawnStars(6);spawnFx("咻——砰！","60%","44px")}
+  else if(kind==="pinch"){setExpr("pinch",2400);spawnFx("啵！","62%","92px")}
+  else if(kind==="belly"){setExpr("happy",2600);spawnFx("嘿嘿","63%","150px");spawnHearts(3)}
+  else if(kind==="pat"){setExpr("happy",3000);spawnHearts(6)}
+  else if(kind==="hug"){setExpr("love",3400);spawnHearts(10)}
+}
+$("reliefBtns").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-act]");if(!b)return;
+  doRelief(b.dataset.act);
+});
+/* 本体上手玩：按住拖动=捏脸变形，点按=摸头/戳肚子/捏脸，快速连点=揍他 */
+(function(){
+  var down=false,dragging=false,sx=0,sy=0,tapTimes=[];
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  robot.addEventListener("pointerdown",function(e){
+    down=true;dragging=false;sx=e.clientX;sy=e.clientY;
+    try{robot.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  robot.addEventListener("pointermove",function(e){
+    if(!down)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!dragging&&Math.abs(dx)+Math.abs(dy)>9){
+      dragging=true;robot.classList.add("pinching");
+      robotFace.classList.remove("rebound");robotInner.classList.remove("rebound");
+      setExpr("pinch",60000);
+    }
+    if(!dragging)return;
+    var cx=clamp(dx,-42,42),cy=clamp(dy,-20,30);
+    robotFace.style.transform="translate(calc(-50% + "+cx+"px),"+cy+"px) scale("+
+      (1+Math.abs(cx)/190)+","+(1-Math.abs(cx)/420+cy/600)+")";
+    robotInner.style.transform="skewX("+(-cx/9)+"deg) scale("+(1+Math.abs(cx)/520)+",1)";
+  });
+  function endPointer(e,cancelled){
+    if(!down)return;down=false;
+    if(dragging){
+      dragging=false;robot.classList.remove("pinching");
+      robotFace.classList.add("rebound");robotInner.classList.add("rebound");
+      robotFace.style.transform="";robotInner.style.transform="";
+      setTimeout(function(){
+        robotFace.classList.remove("rebound");robotInner.classList.remove("rebound");
+      },480);
+      bumpCombo();robotSay(pick(reliefLines.pinch));
+      setExpr("happy",2600);spawnFx("啵！","62%","92px");
+      return;
+    }
+    if(cancelled)return;
+    var r=robot.getBoundingClientRect();
+    var yRatio=(e.clientY-r.top)/r.height;
+    var now=Date.now();
+    tapTimes=tapTimes.filter(function(t){return now-t<1000});
+    tapTimes.push(now);
+    if(tapTimes.length>=3){tapTimes=[];doRelief("punch");return}
+    if(yRatio<0.34)doRelief("pat");
+    else if(yRatio>0.68)doRelief("belly");
+    else doRelief("pinch");
+  }
+  robot.addEventListener("pointerup",function(e){endPointer(e,false)});
+  robot.addEventListener("pointercancel",function(e){endPointer(e,true)});
+  robot.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();doRelief("hug")}
+  });
+})();
 
 /* ---------- 问候与每日纸条 ---------- */
 var hour=new Date().getHours();
@@ -871,7 +1156,7 @@ $("quickRow").addEventListener("click",function(e){
     addMsg("好，我们一起慢慢呼吸。看着圆圈，吸气…呼气…","bot");setExpr("sleepy");openBreath();
   },500)}
 });
-addMsg(greet+"！我是小杜，杜兰特留给你的小机器人。他不在你身边的时候，我陪你聊天、哄你开心。点点我试试，或者跟我说说今天过得怎么样？","bot");
+addMsg(greet+"！我是小杜，杜兰特留给你的小机器人。他不在你身边的时候，我陪你聊天、哄你开心。压力大可以捏我揍我解压，或者跟我说说今天过得怎么样？","bot");
 
 /* ---------- 心情打卡 ---------- */
 var moods=store.get("moods",{});
@@ -1170,12 +1455,21 @@ function openPipWindow(){
     style.textContent=
       "body{margin:0;font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;"+
       "background:linear-gradient(180deg,#fff3e8,#ffe9f0);color:#3a2b3f;text-align:center;padding:22px 18px}"+
-      ".heart{color:#ff6b9d;font-size:26px;line-height:1}"+
-      ".face{width:104px;height:82px;margin:8px auto 0;border-radius:42px;position:relative;"+
+      ".ball{width:30px;height:30px;margin:0 auto;border-radius:50%;position:relative;overflow:hidden;"+
+      "background:radial-gradient(circle at 35% 30%,#ffb37a,#f07f3c 68%,#d95f22);box-shadow:0 3px 9px rgba(217,95,34,.5)}"+
+      ".ball::before,.ball::after{content:'';position:absolute;background:rgba(120,45,10,.55)}"+
+      ".ball::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}"+
+      ".ball::after{left:0;top:50%;width:100%;height:2px;transform:translateY(-50%)}"+
+      ".face{width:104px;height:82px;margin:14px auto 0;border-radius:42px;position:relative;"+
       "background:radial-gradient(circle at 50% 32%,#3d3158,#241b3d 78%);box-shadow:inset 0 0 18px rgba(0,0,0,.55)}"+
-      ".eye{position:absolute;top:26px;width:13px;height:19px;border-radius:50%;background:#ffe9a8;"+
+      ".hair{position:absolute;left:50%;top:-13px;transform:translateX(-50%);width:112px;height:34px;"+
+      "background:linear-gradient(180deg,#3a3358,#241f3d);"+
+      "clip-path:polygon(2% 80%,0 40%,10% 14%,30% 2%,58% 0,84% 8%,98% 34%,99% 76%,88% 58%,76% 84%,62% 60%,46% 86%,32% 60%,18% 82%,8% 60%)}"+
+      ".brow{position:absolute;top:19px;width:20px;height:5.5px;border-radius:4px;background:#ffe3b8}"+
+      ".brow.l{left:21px;transform:rotate(-7deg)}.brow.r{right:21px;transform:rotate(7deg)}"+
+      ".eye{position:absolute;top:32px;width:12px;height:17px;border-radius:50%;background:#ffe9a8;"+
       "box-shadow:0 0 10px rgba(255,209,102,.95)}.eye.l{left:28px}.eye.r{right:28px}"+
-      ".mouth{position:absolute;left:50%;top:50px;transform:translateX(-50%);width:24px;height:13px;"+
+      ".mouth{position:absolute;left:50%;top:56px;transform:translateX(-46%) rotate(-4deg);width:24px;height:13px;"+
       "border:3.5px solid #ffd9e8;border-top:none;border-left-color:transparent;border-right-color:transparent;"+
       "border-radius:0 0 24px 24px}"+
       "h1{font-size:18px;margin:14px 0 4px}p{font-size:15px;line-height:1.75;margin:6px 2px 16px;min-height:52px}"+
@@ -1184,8 +1478,8 @@ function openPipWindow(){
       "button:active{background:#ffe9f0}.tip{font-size:12px;color:#8a7484;margin-top:14px}";
     doc.head.appendChild(style);
     doc.body.innerHTML=
-      '<div class="heart">♥</div>'+
-      '<div class="face"><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>'+
+      '<div class="ball"></div>'+
+      '<div class="face"><div class="hair"></div><div class="brow l"></div><div class="brow r"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>'+
       "<h1>小杜陪着你</h1>"+
       '<p id="pipText"></p>'+
       '<div class="btns"><button data-k="comfort">安慰我</button>'+
