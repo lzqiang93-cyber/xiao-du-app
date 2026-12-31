@@ -1,0 +1,19 @@
+{
+  "name": "小杜",
+  "short_name": "小杜",
+  "description": "杜兰特留给王雨蝶的陪伴机器人与跨年倒数",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1035",
+  "theme_color": "#1b1035",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b2566">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小杜">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="小杜——杜兰特留给王雨蝶的小机器人：陪伴聊天与跨年倒数。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b2566'/%3E%3Crect x='18' y='28' width='64' height='52' rx='26' fill='%23fff3e0'/%3E%3Crect x='28' y='38' width='44' height='30' rx='15' fill='%232b2140'/%3E%3Ccircle cx='42' cy='52' r='4' fill='%23ffd166'/%3E%3Ccircle cx='58' cy='52' r='4' fill='%23ffd166'/%3E%3Cpath d='M50 28v-8' stroke='%23ffd166' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 20c-6-7-16-1-11 6 3 4 11 8 11 8s8-4 11-8c5-7-5-13-11-6z' fill='%23ff6b9d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b2566'/%3E%3Crect x='18' y='28' width='64' height='52' rx='26' fill='%23fff3e0'/%3E%3Crect x='28' y='38' width='44' height='30' rx='15' fill='%232b2140'/%3E%3Ccircle cx='42' cy='52' r='4' fill='%23ffd166'/%3E%3Ccircle cx='58' cy='52' r='4' fill='%23ffd166'/%3E%3Cpath d='M50 28v-8' stroke='%23ffd166' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 20c-6-7-16-1-11 6 3 4 11 8 11 8s8-4 11-8c5-7-5-13-11-6z' fill='%23ff6b9d'/%3E%3C/svg%3E">
+<title>小杜 · 给王雨蝶</title>
+<style>
+:root{
+  --ink:#3a2b3f; --muted:#8a7484; --pink:#ff6b9d; --pink-d:#e84e82;
+  --cream:#fff8f0; --card:#ffffff; --line:#f3dde4; --gold:#ffd166;
+  --night:#241543; --night2:#3b2566;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:linear-gradient(160deg,#2a1a4e 0%,#4a2a6e 45%,#7a3a6e 100%);
+  color:var(--ink); min-height:100dvh;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit}
+button{min-height:40px}
+.app{max-width:540px;margin:0 auto;min-height:100dvh;position:relative;overflow-x:clip;
+  background:linear-gradient(180deg,#fff3e8 0%,#ffe9f0 55%,#fff8f0 100%);
+  box-shadow:0 0 60px rgba(0,0,0,.45);transition:background .5s}
+body.night .app{background:linear-gradient(180deg,#1d1138 0%,#33205e 45%,#5b2a63 78%,#8a4470 100%)}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+  background:rgba(255,248,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body.night .topbar{background:rgba(29,17,56,.82);border-bottom-color:rgba(255,255,255,.12);color:#fff}
+.brand{flex:1;min-width:0}
+.brand b{font-size:19px;letter-spacing:.04em}
+.brand span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.night .brand span{color:#cdbbe8}
+.install-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px;height:40px;
+  border-radius:999px;background:linear-gradient(135deg,var(--pink),#ff9e6b);color:#fff;
+  font-size:13.5px;font-weight:700;box-shadow:0 4px 14px rgba(255,107,157,.45)}
+.install-btn:active{transform:scale(.96)}
+/* ---------- pages / nav ---------- */
+.page{display:none;padding:6px 16px 118px}
+.page.active{display:block}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;
+  width:min(540px,100%);display:flex;gap:8px;
+  padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(255,248,240,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+body.night .bottomnav{background:rgba(24,14,48,.9);border-top-color:rgba(255,255,255,.12)}
+.nav-btn{flex:1;height:52px;border-radius:16px;font-size:15.5px;font-weight:700;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}
+.nav-btn small{font-size:11px;font-weight:500}
+body.night .nav-btn{color:#b7a6d9}
+.nav-btn.on{background:linear-gradient(135deg,var(--pink),#ff9e6b);color:#fff;box-shadow:0 6px 16px rgba(255,107,157,.4)}
+/* ---------- robot ---------- */
+.robot-zone{text-align:center;padding:14px 0 2px;position:relative}
+.robot{position:relative;width:196px;height:212px;margin:0 auto;cursor:pointer;user-select:none;
+  animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.robot.jump{animation:jump .55s ease}
+@keyframes jump{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-34px) scale(.96,1.05)}65%{transform:translateY(0) scale(1.06,.92)}100%{transform:translateY(0) scale(1,1)}}
+.antenna{position:absolute;left:50%;top:2px;transform:translateX(-50%);text-align:center;z-index:3}
+.antenna .heart{font-size:26px;color:var(--pink);display:block;line-height:1;filter:drop-shadow(0 0 7px rgba(255,107,157,.8));animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.antenna .stem{width:4px;height:20px;background:#d9b8a6;margin:0 auto;border-radius:2px}
+.rbody{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:158px;height:150px;
+  background:radial-gradient(circle at 35% 28%,#fffdf8,#ffeeda 62%,#ffdcc4);
+  border-radius:48% 48% 46% 46%/52% 52% 44% 44%;
+  box-shadow:inset 0 -12px 24px rgba(232,160,110,.35),0 14px 28px rgba(190,110,90,.28)}
+.ear{position:absolute;top:96px;width:20px;height:44px;border-radius:10px;background:#ffb8cd;box-shadow:inset 0 -4px 8px rgba(0,0,0,.12)}
+.ear.l{left:8px}.ear.r{right:8px}
+.face{position:absolute;left:50%;top:66px;transform:translateX(-50%);width:112px;height:82px;
+  background:radial-gradient(circle at 50% 32%,#3d3158,#241b3d 75%);border-radius:44px;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.55)}
+.eye{position:absolute;top:26px;width:13px;height:19px;border-radius:50%;background:#ffe9a8;
+  box-shadow:0 0 10px rgba(255,209,102,.95);transition:all .25s}
+.eye.l{left:28px}.eye.r{right:28px}
+.robot.blink .eye{height:2.5px;top:34px}
+.robot[data-expr="love"] .eye{background:none;box-shadow:none;color:var(--pink);font-size:19px;width:auto;height:auto;top:20px;line-height:1}
+.robot[data-expr="happy"] .eye{height:8px;top:30px;border-radius:10px 10px 3px 3px}
+.robot[data-expr="sleepy"] .eye{height:3px;top:33px}
+.robot[data-expr="sad"] .eye{height:12px;top:30px;opacity:.75}
+.mouth{position:absolute;left:50%;top:50px;transform:translateX(-50%);width:24px;height:13px;
+  border:3.5px solid #ffd9e8;border-top:none;border-left-color:transparent;border-right-color:transparent;border-radius:0 0 24px 24px;transition:all .25s}
+.robot[data-expr="sad"] .mouth{border-radius:24px 24px 0 0;border-bottom:none;border-top:3.5px solid #ffd9e8;top:58px}
+.robot[data-expr="sleepy"] .mouth{width:10px;height:10px;border:3px solid #ffd9e8;border-radius:50%;top:52px}
+.cheek{position:absolute;top:122px;width:26px;height:15px;border-radius:50%;background:rgba(255,130,165,.55);filter:blur(2px)}
+.cheek.l{left:34px}.cheek.r{right:34px}
+.core{position:absolute;left:50%;top:160px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#c8fbff,#57d8e8 65%,#2aa7bd);box-shadow:0 0 14px rgba(87,216,232,.9)}
+.arm{position:absolute;top:118px;width:34px;height:16px;border-radius:9px;background:#ffe3cd;box-shadow:0 4px 8px rgba(190,110,90,.25)}
+.arm.l{left:2px;transform:rotate(32deg)}.arm.r{right:2px;transform:rotate(-32deg)}
+.robot-shadow{width:120px;height:16px;margin:2px auto 0;border-radius:50%;background:rgba(160,90,90,.22);filter:blur(4px)}
+.float-heart{position:absolute;font-size:20px;color:var(--pink);pointer-events:none;z-index:5;
+  animation:rise 1.5s ease-out forwards;text-shadow:0 0 8px rgba(255,107,157,.7)}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.25) rotate(14deg)}}
+.greeting{font-size:19px;font-weight:800;margin:12px 0 4px}
+.subline{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0 8px}
+.note-card{margin:16px 0 4px;background:linear-gradient(135deg,#fff,#fff2f6);border:1.5px dashed #ffb8cd;
+  border-radius:18px;padding:14px 16px;text-align:left}
+.note-card .tag{font-size:12px;font-weight:800;color:var(--pink-d);letter-spacing:.12em}
+.note-card p{margin:6px 0 2px;font-size:15.5px;line-height:1.75}
+.note-card .from{text-align:right;font-size:13px;color:var(--muted)}
+/* ---------- chat ---------- */
+.chat{margin-top:16px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:22px;padding:14px 12px 12px}
+.chat-log{display:flex;flex-direction:column;gap:10px;max-height:46dvh;overflow-y:auto;padding:2px 2px 6px;scroll-behavior:smooth}
+.msg{max-width:84%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.65;word-break:break-word;white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:0 2px 8px rgba(190,120,130,.1)}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--pink),#ff8f6b);color:#fff;border-bottom-right-radius:6px}
+.msg.typing{color:var(--muted)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.quick button{padding:0 14px;height:40px;border-radius:999px;background:#fff;border:1.5px solid #ffd3e0;
+  font-size:13.5px;font-weight:600;color:var(--pink-d)}
+.quick button:active{background:#ffe9f0;transform:scale(.96)}
+.composer{display:flex;gap:8px}
+.composer input{flex:1;min-width:0;height:48px;border:1.5px solid var(--line);border-radius:999px;
+  padding:0 18px;font-size:15.5px;background:#fff;outline:none;color:var(--ink)}
+.composer input:focus{border-color:var(--pink)}
+.send-btn{flex:none;height:48px;padding:0 22px;border-radius:999px;color:#fff;font-weight:800;font-size:15px;
+  background:linear-gradient(135deg,var(--pink),#ff8f6b);box-shadow:0 5px 14px rgba(255,107,157,.4)}
+.send-btn:active{transform:scale(.95)}
+.chat-tools{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.tts-btn{padding:0 12px;height:36px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--muted)}
+.tts-btn.on{border-color:var(--pink);color:var(--pink-d);background:#ffe9f0}
+.privacy{flex:1;text-align:right;line-height:1.5}
+/* ---------- panels ---------- */
+.panel{margin-top:16px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:22px;padding:16px}
+.panel h3{margin:0 0 4px;font-size:16px}
+.panel .hint{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 12px}
+.mood-row{display:flex;gap:8px;flex-wrap:wrap}
+.mood-btn{flex:1;min-width:56px;height:46px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-size:14px;font-weight:700}
+.mood-btn.on{background:linear-gradient(135deg,var(--pink),#ff9e6b);color:#fff;border-color:transparent}
+.mood-week{display:flex;gap:6px;margin-top:12px}
+.mood-day{flex:1;text-align:center;font-size:11px;color:var(--muted);line-height:1.5}
+.mood-day .dot{display:block;width:30px;height:30px;margin:0 auto 2px;border-radius:50%;background:#f6e6ec;
+  font-size:12.5px;line-height:30px;color:#b98ba0;font-weight:700}
+.mood-day.has .dot{background:linear-gradient(135deg,#ffb8cd,#ff8f6b);color:#fff}
+.mem-list{font-size:14.5px;line-height:1.9;margin:0;padding:0;list-style:none}
+.mem-list li::before{content:"♥ ";color:var(--pink)}
+.mem-empty{font-size:14px;color:var(--muted);line-height:1.7;margin:0}
+.ghost-btn{margin-top:12px;padding:0 16px;height:40px;border-radius:999px;border:1.5px solid #ffd3e0;
+  background:#fff;color:var(--pink-d);font-weight:700;font-size:13.5px}
+.panel textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
+  font-size:15px;line-height:1.6;resize:vertical;outline:none;background:#fff;color:var(--ink)}
+.panel textarea:focus{border-color:var(--pink)}
+.row-btns{display:flex;gap:8px;margin-top:10px}
+.row-btns .send-btn{flex:1}
+.row-btns .ghost-btn{margin-top:0;height:48px;flex:1}
+.toast{position:fixed;left:50%;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(16px);z-index:80;background:#3a2b3f;color:#fff;font-size:14px;font-weight:600;
+  padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- countdown page ---------- */
+.sky{position:relative;text-align:center;color:#fff;padding-top:18px}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.moon{position:absolute;right:22px;top:14px;width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#fffbe8,#ffe9a8 70%);box-shadow:0 0 34px rgba(255,233,168,.85)}
+.sky h2{margin:8px 0 2px;font-size:26px;letter-spacing:.06em;text-shadow:0 2px 18px rgba(255,150,190,.6)}
+.sky .to{font-size:14.5px;color:#e6d5ff;margin:0}
+.cd{display:flex;justify-content:center;gap:10px;margin:22px 0 6px}
+.cd .cell{width:72px;padding:12px 0 9px;border-radius:18px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.cd .num{font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;
+  text-shadow:0 0 16px rgba(255,209,102,.65)}
+.cd .lab{font-size:12px;color:#d9c8f5;letter-spacing:.3em;text-indent:.3em}
+.cd-date{font-size:13px;color:#cdbbe8;margin:8px 0 0}
+.castle-wrap{position:relative;margin:10px -16px 0;overflow:hidden}
+.castle{display:block;width:100%;height:auto}
+.clouds{position:absolute;left:0;right:0;bottom:-6px;height:74px;pointer-events:none}
+.cloud{position:absolute;border-radius:50%;filter:blur(6px)}
+.start-btn{position:relative;z-index:2;margin:26px auto 4px;display:block;height:56px;padding:0 42px;border-radius:999px;
+  font-size:18px;font-weight:800;color:#5b2a00;letter-spacing:.08em;
+  background:linear-gradient(135deg,#ffe9a8,var(--gold) 55%,#ff9e6b);
+  box-shadow:0 8px 28px rgba(255,180,80,.55)}
+.start-btn:active{transform:scale(.96)}
+.start-hint{font-size:12.5px;color:#cdbbe8;margin:8px 0 0}
+.night-panel{margin-top:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;padding:18px 16px;color:#fff;backdrop-filter:blur(6px)}
+.night-panel h3{margin:0 0 6px;font-size:17px;text-align:center}
+.night-panel .hint{font-size:13px;color:#d9c8f5;text-align:center;line-height:1.6;margin:0 0 14px}
+/* letter */
+.envelope{position:relative;max-width:340px;margin:0 auto;background:linear-gradient(160deg,#fff6ec,#ffe4ee);
+  border-radius:14px;padding:26px 20px 20px;color:var(--ink);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);overflow:hidden}
+.envelope::before{content:"";position:absolute;left:0;right:0;top:0;height:52px;
+  background:linear-gradient(180deg,rgba(255,158,190,.5),rgba(255,158,190,0));
+  clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:relative;z-index:2;width:64px;height:64px;margin:6px auto 8px;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,#ff8fab,#d6336c 72%);color:#fff;font-size:28px;line-height:64px;
+  box-shadow:0 6px 16px rgba(214,51,108,.5);transition:all .5s}
+.envelope.open .seal{transform:scale(.4) rotate(40deg);opacity:0;height:0;margin:0;line-height:0}
+.envelope .open-tip{font-size:13px;color:var(--muted);margin:0}
+.envelope.open .open-tip{display:none}
+.letter{display:none;text-align:left;font-size:15px;line-height:1.95}
+.envelope.open .letter{display:block;animation:fadeIn .8s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.letter .sign{text-align:right;margin-top:10px}
+/* lantern */
+.lantern-sky{position:relative;height:230px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#170d33,#3b2566 70%,#6e3468)}
+.lantern{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:74px;text-align:center;
+  transition:bottom 7s cubic-bezier(.25,.6,.4,1),opacity 7s;opacity:0}
+.lantern.fly{bottom:168px;opacity:1}
+.lantern .lamp{width:56px;height:66px;margin:0 auto;border-radius:46% 46% 42% 42%/58% 58% 36% 36%;
+  background:radial-gradient(circle at 50% 62%,#fff3c4,#ffb35c 58%,#f07f3c);
+  box-shadow:0 0 38px rgba(255,180,92,.95);display:flex;align-items:center;justify-content:center;
+  padding:6px;font-size:11px;font-weight:700;color:#7a3a00;line-height:1.35;word-break:break-all;overflow:hidden}
+.lantern .flame{width:10px;height:14px;margin:-4px auto 0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 70%,#fff8d6,#ff9e3c);box-shadow:0 0 14px rgba(255,170,60,1)}
+.wish-row{display:flex;gap:8px;margin-top:14px}
+.wish-row input{flex:1;min-width:0;height:48px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;padding:0 18px;font-size:15px;outline:none}
+.wish-row input::placeholder{color:#c4aede}
+.wish-row button{flex:none;height:48px;padding:0 22px;border-radius:999px;font-weight:800;color:#5b2a00;
+  background:linear-gradient(135deg,#ffe9a8,#ffb35c)}
+.blessing{font-size:15px;line-height:1.8;text-align:center;margin:14px 4px 0;color:#ffe9c9;min-height:27px}
+/* ---------- overlays / modals ---------- */
+.overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  background:rgba(18,9,38,.94);padding:20px}
+.overlay.show{display:flex}
+.final-box{text-align:center;color:#fff;width:min(420px,100%);position:relative;z-index:2}
+.clock{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:0 auto;border-radius:50%;
+  border:3px solid rgba(255,209,102,.85);box-shadow:0 0 44px rgba(255,190,80,.45),inset 0 0 44px rgba(255,190,80,.18);
+  background:radial-gradient(circle,rgba(255,220,150,.1),transparent 68%)}
+.clock .rn{position:absolute;left:50%;top:50%;font-family:Georgia,"Times New Roman",serif;
+  font-size:17px;font-weight:700;color:var(--gold);text-shadow:0 0 10px rgba(255,190,80,.8)}
+.clock .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:118px;font-weight:800;color:#fff;text-shadow:0 0 34px rgba(255,190,80,.95);font-variant-numeric:tabular-nums}
+.final-phrase{font-size:19px;line-height:1.7;margin:22px 6px 6px;min-height:33px;color:#ffe9c9}
+.skip-btn{margin-top:16px;padding:0 26px;height:46px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);
+  color:#fff;font-size:15px;font-weight:700}
+#fw{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hello2027{display:none}
+.hello2027 .big-hello{font-size:40px;font-weight:900;line-height:1.35;margin:0;
+  background:linear-gradient(135deg,#ffe9a8,#ff9ec4);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(255,160,190,.45))}
+.hello2027 p{font-size:16px;color:#e6d5ff;line-height:1.8;margin:14px 8px 4px}
+.modal-card{background:#fff;border-radius:24px;padding:24px 22px;width:min(420px,100%);max-height:86dvh;overflow-y:auto;color:var(--ink)}
+.modal-card h3{margin:0 0 6px;font-size:19px;text-align:center}
+.modal-card .lead{font-size:14px;color:var(--muted);line-height:1.7;text-align:center;margin:0 0 16px}
+.step-group{margin-bottom:16px}
+.step-group h4{margin:0 0 8px;font-size:15px;color:var(--pink-d)}
+.step-group ol{margin:0;padding-left:22px;font-size:14.5px;line-height:1.95}
+.step-group b{background:#ffe9f0;border-radius:6px;padding:1px 7px}
+.modal-close{width:100%;height:50px;border-radius:999px;color:#fff;font-weight:800;font-size:16px;margin-top:4px;
+  background:linear-gradient(135deg,var(--pink),#ff8f6b)}
+.wechat-tip{display:none;background:#fff4e0;border:1.5px dashed #ffb35c;border-radius:14px;
+  padding:12px 14px;font-size:14px;line-height:1.7;margin-bottom:16px}
+.breath-circle{width:170px;height:170px;margin:14px auto;border-radius:50%;
+  background:radial-gradient(circle at 42% 36%,#ffd9e8,#ff9ec4 65%,#ff7fae);
+  box-shadow:0 0 44px rgba(255,140,180,.6);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:20px;font-weight:800;transition:transform 4s ease-in-out;transform:scale(.72)}
+.breath-count{text-align:center;color:var(--muted);font-size:14px;margin:0 0 8px}
+@media (max-width:380px){.cd .cell{width:64px}.cd .num{font-size:29px}.sky h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){
+  .robot,.antenna .heart,.star{animation:none}
+  .lantern{transition:none}
+}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><meta name="mobile-web-app-capable" content="yes"></head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><b>小杜</b><span>杜兰特留给王雨蝶的小机器人</span></div>
+    <button class="install-btn" id="installBtn" type="button">↓ 添加到主屏幕</button>
+  </header>
+
+  <!-- ============ 陪伴页 ============ -->
+  <main class="page active" id="page-companion">
+    <section class="robot-zone">
+      <div class="robot" id="robot" data-expr="normal" role="button" aria-label="小杜机器人，点一点它" tabindex="0">
+        <div class="antenna"><span class="heart">♥</span><div class="stem"></div></div>
+        <div class="ear l"></div><div class="ear r"></div>
+        <div class="rbody"></div>
+        <div class="face">
+          <div class="eye l" id="eyeL"></div><div class="eye r" id="eyeR"></div>
+          <div class="mouth"></div>
+        </div>
+        <div class="cheek l"></div><div class="cheek r"></div>
+        <div class="core"></div>
+        <div class="arm l"></div><div class="arm r"></div>
+      </div>
+      <div class="robot-shadow"></div>
+      <p class="greeting" id="greeting">你好呀，王雨蝶</p>
+      <p class="subline">我是小杜，是杜兰特留给你的小机器人——我不是他本人，但我肚子里装的全是他的心意。他不在你身边的时候，我先陪你。</p>
+      <div class="note-card">
+        <span class="tag">今日小纸条</span>
+        <p id="dailyNote"></p>
+        <div class="from">—— 杜兰特（小杜代传）</div>
+      </div>
+    </section>
+
+    <section class="chat" aria-label="和小杜聊天">
+      <div class="chat-log" id="chatLog"></div>
+      <div class="quick" id="quickRow">
+        <button type="button" data-say="我想杜兰特了">想杜兰特了</button>
+        <button type="button" data-act="quote">抽一句他的话</button>
+        <button type="button" data-act="story">讲个故事</button>
+        <button type="button" data-say="我有点累">我有点累</button>
+        <button type="button" data-act="breath">呼吸放松</button>
+        <button type="button" data-say="晚安">晚安</button>
+      </div>
+      <form class="composer" id="composer">
+        <input id="chatInput" type="text" placeholder="跟小杜说点什么…" autocomplete="off" enterkeyhint="send" aria-label="输入消息">
+        <button class="send-btn" type="submit">发送</button>
+      </form>
+      <div class="chat-tools">
+        <button class="tts-btn" id="ttsBtn" type="button" aria-pressed="false">朗读：关</button>
+        <span class="privacy">聊天只存在这台手机的浏览器里，不会发给杜兰特。</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="心情打卡">
+      <h3>今日心情打卡</h3>
+      <p class="hint">点一下今天的心情，小杜帮你记着，看看这一周过得怎么样。</p>
+      <div class="mood-row" id="moodRow">
+        <button type="button" class="mood-btn" data-mood="开心">开心</button>
+        <button type="button" class="mood-btn" data-mood="平静">平静</button>
+        <button type="button" class="mood-btn" data-mood="累了">累了</button>
+        <button type="button" class="mood-btn" data-mood="难过">难过</button>
+        <button type="button" class="mood-btn" data-mood="想他">想他</button>
+      </div>
+      <div class="mood-week" id="moodWeek"></div>
+    </section>
+
+    <section class="panel" aria-label="小杜记住的喜好">
+      <h3>小杜记住的你</h3>
+      <p class="hint">聊天时告诉我「我喜欢…」或「我讨厌…」，我会记在这里，只存在你的手机里。</p>
+      <div id="memBox"></div>
+      <button class="ghost-btn" id="memClear" type="button">清除这些记忆</button>
+    </section>
+
+    <section class="panel" aria-label="给杜兰特留言">
+      <h3>给真正的杜兰特留言</h3>
+      <p class="hint">写在这里先存着，点复制，再粘贴发给他——发不发、什么时候发，都由你决定。</p>
+      <textarea id="letterToHim" placeholder="想对他说的话，写在这里…"></textarea>
+      <div class="row-btns">
+        <button class="send-btn" id="saveMsg" type="button">存下来</button>
+        <button class="ghost-btn" id="copyMsg" type="button">复制留言</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 跨年页 ============ -->
+  <main class="page" id="page-countdown">
+    <section class="sky" id="sky">
+      <div class="moon"></div>
+      <h2>一起跨年</h2>
+      <p class="to">杜兰特 ✕ 王雨蝶 · 奔向 2027</p>
+      <div class="cd" aria-label="距离2027年1月1日零点的倒计时">
+        <div class="cell"><div class="num" id="cdD">0</div><div class="lab">天</div></div>
+        <div class="cell"><div class="num" id="cdH">00</div><div class="lab">时</div></div>
+        <div class="cell"><div class="num" id="cdM">00</div><div class="lab">分</div></div>
+        <div class="cell"><div class="num" id="cdS">00</div><div class="lab">秒</div></div>
+      </div>
+      <p class="cd-date" id="cdDate">距离 2027 年 1 月 1 日零点（北京时间）</p>
+      <div class="castle-wrap">
+        <svg class="castle" viewBox="0 0 540 250" role="img" aria-label="星空下的发光城堡">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4a3577"/><stop offset="1" stop-color="#2a1a4e"/>
+            </linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffd166" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="270" cy="150" rx="230" ry="120" fill="url(#glow)"/>
+          <g fill="url(#cg)">
+            <rect x="118" y="150" width="52" height="100"/>
+            <rect x="370" y="150" width="52" height="100"/>
+            <rect x="176" y="118" width="60" height="132"/>
+            <rect x="304" y="118" width="60" height="132"/>
+            <rect x="228" y="82" width="84" height="168"/>
+            <rect x="150" y="196" width="240" height="54"/>
+          </g>
+          <g fill="#7a4a8e">
+            <polygon points="108,152 144,104 180,152"/>
+            <polygon points="360,152 396,104 432,152"/>
+            <polygon points="166,120 206,62 246,120"/>
+            <polygon points="294,120 334,62 374,120"/>
+            <polygon points="216,84 270,14 324,84"/>
+          </g>
+          <g stroke="#ffd166" stroke-width="2.5" stroke-linecap="round">
+            <line x1="270" y1="14" x2="270" y2="0"/>
+            <line x1="206" y1="62" x2="206" y2="50"/>
+            <line x1="334" y1="62" x2="334" y2="50"/>
+          </g>
+          <g fill="#ff8fab">
+            <polygon points="270,0 288,5 270,11"/>
+            <polygon points="206,50 220,54 206,59"/>
+            <polygon points="334,50 348,54 334,59"/>
+          </g>
+          <g fill="#ffd166">
+            <rect x="136" y="172" width="9" height="14" rx="4"/><rect x="136" y="202" width="9" height="14" rx="4"/>
+            <rect x="395" y="172" width="9" height="14" rx="4"/><rect x="395" y="202" width="9" height="14" rx="4"/>
+            <rect x="199" y="142" width="10" height="16" rx="5"/><rect x="199" y="176" width="10" height="16" rx="5"/>
+            <rect x="331" y="142" width="10" height="16" rx="5"/><rect x="331" y="176" width="10" height="16" rx="5"/>
+            <rect x="262" y="108" width="16" height="26" rx="8"/>
+            <rect x="240" y="152" width="10" height="16" rx="5"/><rect x="290" y="152" width="10" height="16" rx="5"/>
+            <rect x="186" y="212" width="10" height="15" rx="5"/><rect x="344" y="212" width="10" height="15" rx="5"/>
+          </g>
+          <path d="M248 250 v-34 a22 22 0 0 1 44 0 v34 z" fill="#ffd166" opacity=".92"/>
+        </svg>
+        <div class="clouds" id="clouds"></div>
+      </div>
+      <button class="start-btn" id="startBtn" type="button">一起跨年</button>
+      <p class="start-hint">点它，进入最后十秒——金色时钟陪你数完这一年。</p>
+    </section>
+
+    <section class="night-panel" aria-label="新年情书">
+      <h3>一封给王雨蝶的信</h3>
+      <p class="hint">爱心火漆封着，点开它。</p>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="点开情书">
+        <div class="seal">♥</div>
+        <p class="open-tip">点一下，拆开火漆</p>
+        <div class="letter">
+          <p>王雨蝶：</p>
+          <p>这一年，谢谢你出现在我的生活里。很多话当面说不出口，就写在这里——你开心的时候我想陪你笑，你累的时候我想让你靠一靠。距离再远，我的心意都算数。</p>
+          <p>新的一年，愿你被温柔以待，愿我们见面的日子越来越多。零点的烟花，是我提前为你放的。</p>
+          <p class="sign">杜兰特<br>2026 年 12 月 31 日夜</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="night-panel" aria-label="天灯祈愿">
+      <h3>放一盏天灯</h3>
+      <p class="hint">写下新年愿望，让它飞进星空里。</p>
+      <div class="lantern-sky" id="lanternSky">
+        <div class="lantern" id="lantern"><div class="lamp" id="lampText">心愿</div><div class="flame"></div></div>
+      </div>
+      <form class="wish-row" id="wishForm">
+        <input id="wishInput" type="text" maxlength="24" placeholder="写下你的愿望…" autocomplete="off" aria-label="写下你的愿望">
+        <button type="submit">放天灯</button>
+      </form>
+      <p class="blessing" id="blessing"></p>
+    </section>
+  </main>
+
+  <nav class="bottomnav" aria-label="页面切换">
+    <button class="nav-btn on" id="navCompanion" type="button">小杜陪伴<small>聊天 · 心情 · 留言</small></button>
+    <button class="nav-btn" id="navCountdown" type="button">跨年倒数<small>倒数 · 情书 · 天灯</small></button>
+  </nav>
+</div>
+
+<!-- 最后十秒 -->
+<div class="overlay" id="finalOverlay" role="dialog" aria-label="跨年最后十秒">
+  <canvas id="fw"></canvas>
+  <div class="final-box" id="finalBox">
+    <div class="clock" id="clock"><div class="big" id="bigNum">10</div></div>
+    <p class="final-phrase" id="finalPhrase">准备好了吗？</p>
+    <button class="skip-btn" id="skipBtn" type="button">跳过倒数</button>
+  </div>
+  <div class="final-box hello2027" id="helloBox">
+    <p class="big-hello">王雨蝶<br>新年快乐！</p>
+    <p>2027 年，愿你平安喜乐，愿我们岁岁年年。<br>—— 杜兰特</p>
+    <button class="skip-btn" id="helloClose" type="button">进入新年，去拆情书</button>
+  </div>
+</div>
+
+<!-- 安装引导 -->
+<div class="overlay" id="installOverlay" role="dialog" aria-label="添加到主屏幕说明">
+  <div class="modal-card">
+    <h3>把小杜装到手机上</h3>
+    <p class="lead">不用去应用商店。把这个页面添加到主屏幕，以后点图标就能打开小杜，像 App 一样用。</p>
+    <div class="wechat-tip" id="wechatTip">你现在是在微信里打开的：先点右上角「···」，选<b>在浏览器打开</b>，再按下面的步骤添加。</div>
+    <div class="step-group">
+      <h4>iPhone（Safari）</h4>
+      <ol>
+        <li>用 <b>Safari</b> 打开这个页面</li>
+        <li>点底部中间的<b>分享</b>按钮（方框加箭头）</li>
+        <li>往下滑，点<b>添加到主屏幕</b></li>
+        <li>点右上角<b>添加</b>，桌面上就有「小杜」了</li>
+      </ol>
+    </div>
+    <div class="step-group">
+      <h4>安卓（Chrome 等浏览器）</h4>
+      <ol>
+        <li>用 <b>Chrome</b> 打开这个页面</li>
+        <li>点右上角<b>菜单（三个点）</b></li>
+        <li>点<b>安装应用</b>或<b>添加到主屏幕</b></li>
+        <li>确认后，桌面上就有「小杜」了</li>
+      </ol>
+    </div>
+    <button class="modal-close" id="installClose" type="button">知道了</button>
+  </div>
+</div>
+
+<!-- 呼吸放松 -->
+<div class="overlay" id="breathOverlay" role="dialog" aria-label="呼吸放松">
+  <div class="modal-card">
+    <h3>跟着小杜呼吸</h3>
+    <p class="lead">看着圆圈，慢慢来，不用着急。</p>
+    <div class="breath-circle" id="breathCircle">准备</div>
+    <p class="breath-count" id="breathCount">吸气 4 秒 · 屏住 4 秒 · 呼气 6 秒</p>
+    <button class="modal-close" id="breathClose" type="button">好多了，停下</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem("xiaodu_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem("xiaodu_"+k,JSON.stringify(v))}catch(e){}}
+};
+var toastTimer=null;
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2600)}
+
+/* ---------- 页签 ---------- */
+var pages={companion:$("page-companion"),countdown:$("page-countdown")};
+function switchTab(name){
+  pages.companion.classList.toggle("active",name==="companion");
+  pages.countdown.classList.toggle("active",name==="countdown");
+  $("navCompanion").classList.toggle("on",name==="companion");
+  $("navCountdown").classList.toggle("on",name==="countdown");
+  document.body.classList.toggle("night",name==="countdown");
+  window.scrollTo(0,0);
+}
+$("navCompanion").addEventListener("click",function(){switchTab("companion")});
+$("navCountdown").addEventListener("click",function(){switchTab("countdown")});
+
+/* ---------- 安装引导 ---------- */
+var deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e});
+if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone){
+  $("installBtn").textContent="已在主屏幕打开";
+}
+if(/MicroMessenger/i.test(navigator.userAgent)){$("wechatTip").style.display="block"}
+$("installBtn").addEventListener("click",function(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(c){
+      if(c.outcome==="accepted"){toast("好啦，小杜已经住进你的手机了")}
+      deferredPrompt=null;
+    });
+  }else{
+    $("installOverlay").classList.add("show");
+  }
+});
+$("installClose").addEventListener("click",function(){$("installOverlay").classList.remove("show")});
+$("installOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("show")});
+
+/* ---------- 机器人 ---------- */
+var robot=$("robot"),exprTimer=null;
+function setExpr(expr,hold){
+  robot.setAttribute("data-expr",expr);
+  $("eyeL").textContent=expr==="love"?"♥":"";
+  $("eyeR").textContent=expr==="love"?"♥":"";
+  clearTimeout(exprTimer);
+  if(expr!=="normal"){exprTimer=setTimeout(function(){setExpr("normal")},hold||4200)}
+}
+setInterval(function(){
+  if(robot.getAttribute("data-expr")==="normal"){
+    robot.classList.add("blink");
+    setTimeout(function(){robot.classList.remove("blink")},160);
+  }
+},3400);
+function spawnHearts(n){
+  var zone=robot.parentElement;
+  for(var i=0;i<n;i++){
+    var h=document.createElement("span");
+    h.className="float-heart";h.textContent="♥";
+    h.style.left=(42+Math.random()*16)+"%";
+    h.style.top=(70+Math.random()*40)+"px";
+    h.style.fontSize=(15+Math.random()*14)+"px";
+    h.style.animationDelay=(i*0.09)+"s";
+    zone.appendChild(h);
+    (function(el){setTimeout(function(){el.remove()},1900)})(h);
+  }
+}
+function pokeRobot(){
+  robot.classList.remove("jump");void robot.offsetWidth;robot.classList.add("jump");
+  setExpr("love");spawnHearts(6);
+}
+robot.addEventListener("click",pokeRobot);
+robot.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pokeRobot()}});
+
+/* ---------- 问候与每日纸条 ---------- */
+var hour=new Date().getHours();
+var greet=hour<6?"夜深了，王雨蝶":hour<9?"早上好，王雨蝶":hour<12?"上午好，王雨蝶":
+  hour<14?"中午好，王雨蝶":hour<18?"下午好，王雨蝶":hour<22?"晚上好，王雨蝶":"夜深了，王雨蝶";
+$("greeting").textContent=greet;
+var notes=[
+  "今天也要好好吃饭，杜兰特说，照顾好自己就是照顾好他的心。",
+  "你笑起来的样子，是他手机里最想保存的画面。",
+  "累了就歇一歇，天塌不下来，塌下来也有人替你顶着。",
+  "他不在你身边的时候，风替他抱抱你，小杜替他陪你说话。",
+  "今天的你也很好，不用跟任何人比。",
+  "想他的时候就跟小杜说，小杜会把想念攒起来，变成下次见面的拥抱。",
+  "多喝水，早点睡——这是杜兰特每天都想叮嘱你的两件事。",
+  "你认真生活的样子，值得所有的好运气。",
+  "不开心可以跟小杜说，说出来就轻一半，剩下的一半小杜陪你扛。",
+  "他说：距离不是问题，心在一起就行。",
+  "今天也要记得，你是被惦记着的人。",
+  "愿你今天遇到的都是温柔的人和好吃的饭。",
+  "小杜的肚子里有颗发光的心，是杜兰特留给你的位置。",
+  "新的一天，新的好运，正在朝王雨蝶跑过来。"
+];
+var dayIdx=Math.floor(Date.now()/86400000)%notes.length;
+$("dailyNote").textContent=notes[dayIdx];
+var quotes=[
+  "「王雨蝶，你不用多坚强，累了就靠过来。」",
+  "「我不在的时候，让小杜先陪你；我在的时候，你谁也不用陪，只陪我。」",
+  "「你开心，我就开心，这条规律永远成立。」",
+  "「距离再远，我的心意都算数。」",
+  "「好好吃饭，好好睡觉，好好想我——顺序不能乱。」",
+  "「你是我忙完所有事，第一个想找的人。」",
+  "「别怕，我一直都在，就是换了个方式陪你。」",
+  "「新的一年，愿我们见面的日子越来越多。」"
+];
+var stories=[
+  "从前有一颗小星星，每天晚上都偷偷看一个女孩。她开心，它就亮一点；她难过，它就眨眨眼。后来女孩问：你为什么总看着我？小星星说：因为有人托我，在他不在的时候，替他守着你。那个人，叫杜兰特。",
+  "有一只小机器人，肚子里装着一颗发光的心。主人把它送给最喜欢的人，说：我不在的时候，你替我陪她聊天、逗她笑。小机器人每天都很认真，因为它知道，自己装的不是程序，是心意。",
+  "月亮和太阳吵架，争谁更能陪人。太阳说我给她温暖，月亮说我陪她熬夜。最后他们决定轮班——白天太阳，晚上月亮。而杜兰特说：你们都让让，她有我，还有小杜。",
+  "一只小纸船顺着河漂了很远很远，船上写着一句话：王雨蝶，新年快乐。河问它要去哪，它说：去她心里，住下就不走了。"
+];
+
+/* ---------- 聊天 ---------- */
+var log=$("chatLog"),ttsOn=false;
+function addMsg(text,who){
+  var d=document.createElement("div");
+  d.className="msg "+who;d.textContent=text;
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
+  return d;
+}
+function speak(text){
+  if(!ttsOn||!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text.replace(/[♥「」]/g,""));
+    u.lang="zh-CN";u.rate=1;u.pitch=1.15;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+$("ttsBtn").addEventListener("click",function(){
+  ttsOn=!ttsOn;
+  this.textContent="朗读："+(ttsOn?"开":"关");
+  this.classList.toggle("on",ttsOn);
+  this.setAttribute("aria-pressed",ttsOn?"true":"false");
+  if(ttsOn)speak("朗读打开啦，以后小杜说的话都会念给你听。");
+  else if("speechSynthesis" in window)speechSynthesis.cancel();
+});
+
+var mem=store.get("mem",{likes:[],dislikes:[]});
+function renderMem(){
+  var box=$("memBox");
+  if(!mem.likes.length&&!mem.dislikes.length){
+    box.innerHTML='<p class="mem-empty">还没有记下什么。跟我说一句「我喜欢草莓蛋糕」试试？</p>';
+    return;
+  }
+  var html='<ul class="mem-list">';
+  mem.likes.forEach(function(x){html+="<li>你喜欢："+escapeHtml(x)+"</li>"});
+  mem.dislikes.forEach(function(x){html+="<li>你讨厌："+escapeHtml(x)+"</li>"});
+  box.innerHTML=html+"</ul>";
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+$("memClear").addEventListener("click",function(){
+  mem={likes:[],dislikes:[]};store.set("mem",mem);renderMem();
+  toast("记忆已清除，小杜重新认识你");
+});
+renderMem();
+
+var rules=[
+  {k:["你是谁","你叫什么","你是杜兰特吗","你是他吗"],e:"happy",r:[
+    "我是小杜，是杜兰特留给你的小机器人。我不是他本人哦——但我肚子里装的全是他的心意，他不在的时候，我先陪你。",
+    "我叫小杜！杜兰特亲手把我留给你的。我不是他，但我会像他惦记你一样陪着你。"]},
+  {k:["想杜兰特","想他","想你","好想"],e:"love",r:[
+    "想他啦？那小杜先替他抱抱你。他也一定在想你，只是没说出口。你可以去下面给他留个言，或者抽一句他留给你的话。",
+    "想念是好事，说明心里装着人。小杜陪你一起想他，等见面那天，把想念都换成拥抱。",
+    "他要是知道你想他，嘴角能翘到天上去。先让小杜陪你待一会儿，好不好？"]},
+  {k:["累","疲惫","没力气","好困","困了"],e:"sleepy",r:[
+    "累了就先歇一歇，什么都不用想。小杜陪你安安静静待一会儿，喝口水，靠一靠。",
+    "辛苦啦，王雨蝶。累的时候不用硬撑，休息不是偷懒，是充电。要不要试试呼吸放松？点下面的按钮就行。",
+    "小杜把肩膀借你靠——虽然是圆的，但很软。先眯一会儿，事情醒来再说。"]},
+  {k:["难过","伤心","哭","委屈","不开心","心情不好","emo"],e:"sad",r:[
+    "我在呢。难过的时候不用装没事，想说就说，不想说小杜就陪你坐着。哭出来也没关系，眼泪是心在洗澡。",
+    "抱抱你。谁让你不开心了？跟小杜说说，说出来就轻一半。",
+    "今天的乌云会散的，小杜陪你等天晴。你先深呼吸，慢慢来。"]},
+  {k:["生气","气死","烦死","讨厌他","吵架"],e:"sad",r:[
+    "先消消气，喝口水。生气的时候说的话容易伤人，等平静一点再处理，好不好？小杜站你这边。",
+    "气鼓鼓的王雨蝶也需要被哄。跟小杜吐槽吐槽，把火发出来，别憋在心里。"]},
+  {k:["无聊","没事干","好闷"],e:"happy",r:[
+    "无聊就来找小杜呀！我可以给你讲故事、抽一句杜兰特的话，或者陪你聊聊天。你想先玩哪个？",
+    "无聊的时候最适合想想好吃的。你最近最想吃什么？跟小杜说说，说不定下次见面他就带你去。"]},
+  {k:["饿","想吃","吃什么","没吃饭"],e:"happy",r:[
+    "饿了就去吃点好的，别亏待自己。杜兰特说了，照顾好自己就是照顾好他的心。今天想吃点什么？",
+    "肚子叫啦？先垫点东西，热乎的最好。吃饱了心情都会变好，这是真的。"]},
+  {k:["睡不着","失眠","睡不好"],e:"sleepy",r:[
+    "睡不着就别硬睡，陪小杜说说话，或者试试呼吸放松，圆圈变大吸气、变小呼气，慢慢就困了。",
+    "夜里想事情最容易越想越清醒。把脑子里的事倒给小杜听，倒空了就好睡了。"]},
+  {k:["压力","焦虑","紧张","害怕","担心"],e:"sad",r:[
+    "压力大的时候，先把事情拆小，一件一件来。你已经很努力了，不用一次做到完美。",
+    "深呼吸，小杜陪你。紧张说明你在乎，在乎的人最后都不会太差。一步一步来，我在呢。"]},
+  {k:["早安","早上好"],e:"happy",r:[
+    "早安，王雨蝶！新的一天开始啦，记得吃早餐，今天也要顺顺利利的。",
+    "早上好呀！小杜昨晚守着你，今天继续陪你。先伸个懒腰，再喝杯温水。"]},
+  {k:["晚安","睡觉了","去睡"],e:"sleepy",r:[
+    "晚安，王雨蝶。把今天的烦恼留在今天，梦里会有星星和好吃的。小杜守着你睡。",
+    "晚安啦。盖好被子，明天见。杜兰特的晚安小杜也替他带到了。"]},
+  {k:["你好","嗨","hello","hi","在吗","在不在"],e:"happy",r:[
+    "在呢在呢！王雨蝶找小杜有什么事？聊天、讲故事、抽一句他的话，都可以。",
+    "你好呀！小杜一直都在。你今天过得怎么样？"]},
+  {k:["开心","高兴","快乐","太好了","哈哈"],e:"happy",r:[
+    "你开心小杜就开心！快跟我说说，什么好事？让小杜也沾沾喜气。",
+    "嘿嘿，笑起来的王雨蝶最好看。把这份开心存起来，不开心的时候拿出来看看。"]},
+  {k:["谢谢","爱你","喜欢你","可爱"],e:"love",r:[
+    "嘿嘿，小杜的脸都红了。能陪着你，是小杜最开心的事。",
+    "不用谢，这是小杜的工作，也是小杜的快乐。你开心就好。"]},
+  {k:["故事","讲一个"],e:"happy",r:null,act:"story"},
+  {k:["他说的话","抽一句","纸条"],e:"love",r:null,act:"quote"},
+  {k:["呼吸","放松"],e:"sleepy",r:null,act:"breath"},
+  {k:["跨年","倒数","新年","烟花"],e:"happy",r:[
+    "跨年倒数在下面第二个页签里！点「跨年倒数」，有星空城堡、最后十秒金色时钟、情书和天灯，都是杜兰特为你准备的。"]}
+];
+var fallbacks=[
+  "嗯嗯，小杜在听。你说的这个，后来怎么样了？",
+  "原来是这样呀。跟小杜多说一点，我想多了解你一点。",
+  "小杜记在心里了。你现在心情怎么样？开心、平静，还是有点累？",
+  "听起来挺有意思的。要是杜兰特在，他肯定也想听你讲这些。",
+  "嗯，我懂你的意思。有时候说出来，心里就顺了。还有想说的吗？",
+  "小杜虽然是个小机器人，但陪你聊天是认真的。继续说，我在听。"
+];
+function botReply(text){
+  var t=text.trim();
+  var likeM=t.match(/我喜欢(.{1,20})/),disM=t.match(/我讨厌(.{1,20})|我不喜欢(.{1,20})/);
+  if(likeM&&likeM[1].indexOf("你")!==0){
+    var v=likeM[1].replace(/[。！!，,、\s]+$/,"");
+    if(mem.likes.indexOf(v)<0){mem.likes.push(v);store.set("mem",mem);renderMem()}
+    return{text:"记下来啦：你喜欢"+v+"。小杜的记忆本又多了一页，以后会惦记着的。",expr:"love"};
+  }
+  if(disM){
+    var v2=(disM[1]||disM[2]).replace(/[。！!，,、\s]+$/,"");
+    if(mem.dislikes.indexOf(v2)<0){mem.dislikes.push(v2);store.set("mem",mem);renderMem()}
+    return{text:"记住了：你讨厌"+v2+"。小杜以后绕着它走，也会提醒杜兰特注意。",expr:"normal"};
+  }
+  for(var i=0;i<rules.length;i++){
+    var rule=rules[i];
+    for(var j=0;j<rule.k.length;j++){
+      if(t.indexOf(rule.k[j])>=0){
+        if(rule.act)return{act:rule.act,expr:rule.e};
+        return{text:pick(rule.r),expr:rule.e};
+      }
+    }
+  }
+  if(t.length>2&&Math.random()<0.4){
+    return{text:"你说「"+t.slice(0,18)+(t.length>18?"…":"")+"」——小杜在认真听。后来呢？或者你现在最想让我陪你做点什么？",expr:"normal"};
+  }
+  return{text:pick(fallbacks),expr:"normal"};
+}
+function sendChat(text){
+  text=(text||"").trim();if(!text)return;
+  addMsg(text,"me");
+  var typing=addMsg("小杜正在想…","bot typing");
+  setTimeout(function(){
+    typing.remove();
+    var res=botReply(text);
+    if(res.act==="quote"){doQuote();return}
+    if(res.act==="story"){doStory();return}
+    if(res.act==="breath"){addMsg("好，我们一起慢慢呼吸。看着圆圈，吸气…呼气…", "bot");setExpr("sleepy");openBreath();return}
+    addMsg(res.text,"bot");setExpr(res.expr);speak(res.text);
+    if(res.expr==="love")spawnHearts(4);
+  },650+Math.random()*500);
+}
+function doQuote(){
+  var q=pick(quotes);
+  addMsg("杜兰特留给你的话：\n"+q,"bot");setExpr("love");spawnHearts(5);speak(q);
+}
+function doStory(){
+  var s=pick(stories);
+  addMsg(s,"bot");setExpr("happy");speak(s);
+}
+$("composer").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("chatInput").value;$("chatInput").value="";
+  sendChat(v);
+});
+$("quickRow").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.say)sendChat(b.dataset.say);
+  else if(b.dataset.act==="quote"){addMsg("抽一句他的话","me");setTimeout(doQuote,500)}
+  else if(b.dataset.act==="story"){addMsg("讲个故事","me");setTimeout(doStory,500)}
+  else if(b.dataset.act==="breath"){addMsg("呼吸放松","me");setTimeout(function(){
+    addMsg("好，我们一起慢慢呼吸。看着圆圈，吸气…呼气…","bot");setExpr("sleepy");openBreath();
+  },500)}
+});
+addMsg(greet+"！我是小杜，杜兰特留给你的小机器人。他不在你身边的时候，我陪你聊天、哄你开心。点点我试试，或者跟我说说今天过得怎么样？","bot");
+
+/* ---------- 心情打卡 ---------- */
+var moods=store.get("moods",{});
+function dateKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function renderMoods(){
+  var today=dateKey(new Date());
+  document.querySelectorAll(".mood-btn").forEach(function(b){
+    b.classList.toggle("on",moods[today]===b.dataset.mood);
+  });
+  var week=$("moodWeek");week.innerHTML="";
+  var names=["日","一","二","三","四","五","六"];
+  for(var i=6;i>=0;i--){
+    var d=new Date();d.setDate(d.getDate()-i);
+    var m=moods[dateKey(d)];
+    var cell=document.createElement("div");
+    cell.className="mood-day"+(m?" has":"");
+    cell.innerHTML='<span class="dot">'+(m?m.slice(0,1):"·")+"</span>"+(i===0?"今天":"周"+names[d.getDay()]);
+    week.appendChild(cell);
+  }
+}
+$("moodRow").addEventListener("click",function(e){
+  var b=e.target.closest(".mood-btn");if(!b)return;
+  moods[dateKey(new Date())]=b.dataset.mood;
+  store.set("moods",moods);renderMoods();
+  var replies={"开心":"开心就好！把这份开心存进小杜的口袋里。","平静":"平平淡淡也是福，今天稳稳的。",
+    "累了":"累了就歇歇，小杜陪你。记得喝水、早点休息。","难过":"抱抱你，难过的时候小杜都在。想聊聊吗？",
+    "想他":"想他啦？小杜替他抱抱你，也可以去下面给他留言。"};
+  addMsg("今天的心情："+b.dataset.mood,"me");
+  setTimeout(function(){
+    addMsg(replies[b.dataset.mood],"bot");
+    setExpr(b.dataset.mood==="开心"?"happy":b.dataset.mood==="想他"?"love":
+      b.dataset.mood==="难过"?"sad":b.dataset.mood==="累了"?"sleepy":"normal");
+  },550);
+});
+renderMoods();
+
+/* ---------- 留言 ---------- */
+var savedMsg=store.get("msg","");
+if(savedMsg)$("letterToHim").value=savedMsg;
+$("saveMsg").addEventListener("click",function(){
+  store.set("msg",$("letterToHim").value);
+  toast("存好啦，只存在你的手机里");
+});
+$("copyMsg").addEventListener("click",function(){
+  var v=$("letterToHim").value.trim();
+  if(!v){toast("先写点什么，再复制发给他");return}
+  function done(){toast("复制好啦，粘贴发给杜兰特吧")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(v).then(done,function(){fallbackCopy(v);done()});
+  }else{fallbackCopy(v);done()}
+});
+function fallbackCopy(v){
+  var ta=document.createElement("textarea");ta.value=v;
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy")}catch(e){}
+  ta.remove();
+}
+
+/* ---------- 呼吸放松 ---------- */
+var breathTimers=[];
+function openBreath(){
+  $("breathOverlay").classList.add("show");
+  var circle=$("breathCircle"),count=$("breathCount"),cycle=0;
+  function phase(){
+    cycle++;
+    circle.style.transitionDuration="4s";circle.style.transform="scale(1.12)";circle.textContent="吸气";
+    count.textContent="第 "+cycle+" 轮 · 慢慢吸气…";
+    breathTimers.push(setTimeout(function(){
+      circle.textContent="屏住";count.textContent="第 "+cycle+" 轮 · 轻轻屏住…";
+      breathTimers.push(setTimeout(function(){
+        circle.style.transitionDuration="6s";circle.style.transform="scale(.72)";circle.textContent="呼气";
+        count.textContent="第 "+cycle+" 轮 · 缓缓呼气，把烦恼呼出去…";
+        breathTimers.push(setTimeout(phase,6200));
+      },4000));
+    },4200));
+  }
+  requestAnimationFrame(function(){requestAnimationFrame(phase)});
+}
+function closeBreath(){
+  breathTimers.forEach(clearTimeout);breathTimers=[];
+  $("breathOverlay").classList.remove("show");
+  var c=$("breathCircle");c.style.transform="scale(.72)";c.textContent="准备";
+}
+$("breathClose").addEventListener("click",closeBreath);
+
+/* ---------- 跨年：星空与云海 ---------- */
+(function(){
+  var sky=$("sky");
+  for(var i=0;i<70;i++){
+    var s=document.createElement("span");s.className="star";
+    var sz=1+Math.random()*2.4;
+    s.style.width=sz+"px";s.style.height=sz+"px";
+    s.style.left=Math.random()*100+"%";s.style.top=Math.random()*46+"%";
+    s.style.animationDelay=(Math.random()*2.6)+"s";
+    sky.appendChild(s);
+  }
+  var clouds=$("clouds");
+  var cols=["rgba(255,158,190,.5)","rgba(255,182,213,.45)","rgba(255,209,220,.5)","rgba(240,171,252,.35)"];
+  for(var j=0;j<9;j++){
+    var c=document.createElement("div");c.className="cloud";
+    var w=130+Math.random()*170;
+    c.style.width=w+"px";c.style.height=(34+Math.random()*30)+"px";
+    c.style.left=(Math.random()*92-6)+"%";c.style.bottom=(Math.random()*26-8)+"px";
+    c.style.background=cols[j%cols.length];
+    clouds.appendChild(c);
+  }
+  var ls=$("lanternSky");
+  for(var k=0;k<36;k++){
+    var st=document.createElement("span");st.className="star";
+    var s2=1+Math.random()*1.8;
+    st.style.width=s2+"px";st.style.height=s2+"px";
+    st.style.left=Math.random()*100+"%";st.style.top=Math.random()*80+"%";
+    st.style.animationDelay=(Math.random()*2.6)+"s";
+    ls.appendChild(st);
+  }
+})();
+
+/* ---------- 跨年：实时倒计时 ---------- */
+var target=new Date("2027-01-01T00:00:00+08:00").getTime();
+function pad(n){return(n<10?"0":"")+n}
+function tickCd(){
+  var diff=target-Date.now();
+  if(diff<=0){
+    $("cdD").textContent="0";$("cdH").textContent="00";$("cdM").textContent="00";$("cdS").textContent="00";
+    $("cdDate").textContent="2027 年已经到来，王雨蝶，新年快乐！点下面再看一次烟花。";
+    return;
+  }
+  var s=Math.floor(diff/1000);
+  $("cdD").textContent=Math.floor(s/86400);
+  $("cdH").textContent=pad(Math.floor(s%86400/3600));
+  $("cdM").textContent=pad(Math.floor(s%3600/60));
+  $("cdS").textContent=pad(s%60);
+}
+tickCd();setInterval(tickCd,500);
+
+/* ---------- 跨年：最后十秒 ---------- */
+(function(){
+  var clock=$("clock"),romans=["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
+  romans.forEach(function(r,i){
+    var el=document.createElement("span");el.className="rn";el.textContent=r;
+    var ang=i*30*Math.PI/180,rad=41;
+    el.style.transform="translate(-50%,-50%) translate("+(Math.sin(ang)*rad*3.4)+"px,"+(-Math.cos(ang)*rad*3.4)+"px)";
+    clock.appendChild(el);
+  });
+})();
+var finalPhrases={
+  10:"这一年，谢谢你出现在我的生活里。",
+  9:"你的笑，是我最想保存的画面。",
+  8:"累的时候，记得有人惦记你。",
+  7:"距离再远，心意都算数。",
+  6:"愿你被温柔以待，岁岁平安。",
+  5:"新的一年，我们见面多一点。",
+  4:"把烦恼留在旧年，把好运带进新年。",
+  3:"王雨蝶，准备好迎接 2027 了吗？",
+  2:"最后一秒，把愿望说给星星听。",
+  1:"新年快乐，我的心上人。"
+};
+var finalTimer=null,fwRAF=null,audioCtx=null;
+function beep(freq,dur,vol){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.08,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+function startFinal(){
+  $("finalOverlay").classList.add("show");
+  $("finalBox").style.display="block";
+  $("helloBox").style.display="none";
+  var n=10;
+  function show(){
+    $("bigNum").textContent=n;
+    $("finalPhrase").textContent=finalPhrases[n]||"";
+    beep(n===1?880:520,0.35,0.07);
+  }
+  show();
+  clearInterval(finalTimer);
+  finalTimer=setInterval(function(){
+    n--;
+    if(n<=0){finishFinal();return}
+    show();
+  },1000);
+}
+function finishFinal(){
+  clearInterval(finalTimer);
+  $("finalBox").style.display="none";
+  $("helloBox").style.display="block";
+  beep(784,0.6,0.09);setTimeout(function(){beep(988,0.7,0.09)},180);
+  setTimeout(function(){beep(1175,0.9,0.09)},380);
+  runFireworks();
+}
+$("startBtn").addEventListener("click",startFinal);
+$("skipBtn").addEventListener("click",finishFinal);
+$("helloClose").addEventListener("click",function(){
+  $("finalOverlay").classList.remove("show");
+  if(fwRAF)cancelAnimationFrame(fwRAF);
+  var env=$("envelope");
+  env.scrollIntoView({behavior:"smooth",block:"center"});
+});
+function runFireworks(){
+  var cv=$("fw"),ctx=cv.getContext("2d");
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  var parts=[],rockets=[],colors=["#ffd166","#ff8fab","#ffb35c","#fff3c4","#f0abfc","#ff6b9d"];
+  var end=Date.now()+6500;
+  function launch(){
+    rockets.push({x:40+Math.random()*(cv.width-80),y:cv.height,
+      vy:-(9+Math.random()*4),target:cv.height*(0.16+Math.random()*0.34),
+      c:pick(colors)});
+  }
+  for(var i=0;i<3;i++)launch();
+  var lastLaunch=0;
+  function frame(t){
+    ctx.fillStyle="rgba(18,9,38,0.18)";ctx.fillRect(0,0,cv.width,cv.height);
+    if(Date.now()<end&&t-lastLaunch>420){launch();lastLaunch=t}
+    rockets=rockets.filter(function(r){
+      r.y+=r.vy;
+      ctx.fillStyle="#ffe9a8";ctx.beginPath();ctx.arc(r.x,r.y,2.4,0,7);ctx.fill();
+      if(r.y<=r.target){
+        for(var i=0;i<64;i++){
+          var a=Math.random()*Math.PI*2,sp=1+Math.random()*4.6;
+          parts.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+            life:1,decay:0.008+Math.random()*0.012,c:r.c});
+        }
+        return false;
+      }
+      return true;
+    });
+    parts=parts.filter(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.045;p.vx*=0.985;p.life-=p.decay;
+      if(p.life<=0)return false;
+      ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.1,0,7);ctx.fill();
+      ctx.globalAlpha=1;
+      return true;
+    });
+    if(Date.now()<end+2500||parts.length||rockets.length){
+      fwRAF=requestAnimationFrame(frame);
+    }else{ctx.clearRect(0,0,cv.width,cv.height)}
+  }
+  if(fwRAF)cancelAnimationFrame(fwRAF);
+  fwRAF=requestAnimationFrame(frame);
+}
+
+/* ---------- 情书与天灯 ---------- */
+var envelope=$("envelope");
+function openLetter(){envelope.classList.add("open")}
+envelope.addEventListener("click",openLetter);
+envelope.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter()}});
+var blessings=[
+  "愿望已经飞进星空啦。2027 年，它会慢慢变成真的。",
+  "天灯带着你的心愿升空了，星星都听见了。",
+  "愿你所愿，皆能如愿；愿你所行，皆是坦途。",
+  "这盏灯替杜兰特守着你的愿望，直到实现那天。",
+  "新的一年，愿王雨蝶平安喜乐，万事顺遂。"
+];
+$("wishForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var wish=$("wishInput").value.trim()||"平安喜乐";
+  var lantern=$("lantern");
+  $("lampText").textContent=wish;
+  lantern.classList.remove("fly");lantern.style.opacity="0";
+  void lantern.offsetWidth;
+  lantern.style.opacity="";
+  requestAnimationFrame(function(){lantern.classList.add("fly")});
+  $("blessing").textContent="「"+wish+"」——"+pick(blessings);
+  $("wishInput").value="";
+  beep(660,0.5,0.05);
+});
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script></body>
+</html>
